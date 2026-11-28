@@ -10,4 +10,4 @@ These products will not be modelled until the item is resolved. Update this file
 | 4 | Optex AP-360B (flush 360 sensor) | Model not confirmed | Confirm model | Open |
 | 5 | Optex FX-360 (surface 360 sensor) | Model not confirmed | Confirm model | Open |
 | 6 | All products: finishes | No official colour values (e.g. Snow White, Midnight Black) | Official colour references (RAL/Pantone/hex) or samples; until then matched by eye from product photos | Open |
-| 7 | Dynalite Antumbra Button and Crestron HZ2-KPCN | Finish and button count not specified on product list | Confirm finish (and Antumbra 2/4/6-button). Until then: Antumbra modelled in 2/4/6-button variants, both in white | Open |
+| 7 | Dynalite Antumbra Button | Finish and button count not specified on product list | Confirm finish and 2/4/6-button. Until then modelled in 2/4/6-button variants, white | Open |

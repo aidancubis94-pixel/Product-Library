@@ -390,3 +390,71 @@ def dims_report(objs):
     size = (mx - mn) * 1000
     return {"min_mm": [round(c * 1000, 2) for c in mn], "max_mm": [round(c * 1000, 2) for c in mx],
             "size_mm": [round(c, 2) for c in size]}
+
+
+def brushed_metal(name, hexcolor, roughness=0.32, direction='Z', scale=5000.0, strength=0.07):
+    """Brushed metal: metallic base with fine streaks running along `direction` (object space)."""
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    base = srgb(hexcolor)
+    bsdf.inputs["Metallic"].default_value = 1.0
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    sx = sy = sz = scale
+    if direction == 'Z':
+        sz = 2.0
+    elif direction == 'X':
+        sx = 2.0
+    else:
+        sy = 2.0
+    mapping.inputs["Scale"].default_value = (sx, sy, sz)
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 1.0
+    noise.inputs["Detail"].default_value = 6.0
+    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
+    nt.links.new(mapping.outputs["Vector"], noise.inputs["Vector"])
+    ramp_c = nt.nodes.new("ShaderNodeValToRGB")
+    ramp_c.color_ramp.elements[0].color = (*[c * (1 - strength) for c in base], 1)
+    ramp_c.color_ramp.elements[1].color = (*[min(1.0, c * (1 + strength)) for c in base], 1)
+    nt.links.new(noise.outputs["Fac"], ramp_c.inputs["Fac"])
+    nt.links.new(ramp_c.outputs["Color"], bsdf.inputs["Base Color"])
+    ramp_r = nt.nodes.new("ShaderNodeMapRange")
+    ramp_r.inputs["To Min"].default_value = roughness * 0.8
+    ramp_r.inputs["To Max"].default_value = roughness * 1.25
+    nt.links.new(noise.outputs["Fac"], ramp_r.inputs["Value"])
+    nt.links.new(ramp_r.outputs["Result"], bsdf.inputs["Roughness"])
+    bsdf.inputs["Anisotropic"].default_value = 0.6
+    mat.diffuse_color = (*base, 1.0)
+    return mat
+
+
+def chevron(name, width, height, stroke, center, up=True, depth=0.05 * MM):
+    """Chevron mark (^ if up else v) lying on a wall-facing (-Y) surface, centred at `center`."""
+    half, hh = width / 2, height / 2
+    s = 1 if up else -1  # +1: tip at top
+    # outline in the XZ plane (x, z), tip at (0, s*hh)
+    ti = stroke * 1.4  # vertical thickness at the tip
+    outline = [(-half, -s * hh), (0, s * hh), (half, -s * hh),
+               (half - stroke, -s * hh), (0, s * hh - s * ti), (-half + stroke, -s * hh)]
+    bm = bmesh.new()
+    fr = [bm.verts.new((x, -depth / 2, z)) for x, z in outline]
+    bk = [bm.verts.new((x, depth / 2, z)) for x, z in outline]
+    bm.faces.new(fr)
+    bm.faces.new(list(reversed(bk)))
+    n = len(outline)
+    for i in range(n):
+        bm.faces.new((fr[i], bk[i], bk[(i + 1) % n], fr[(i + 1) % n]))
+    bmesh.ops.triangulate(bm, faces=bm.faces[:2])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = center
+    return obj

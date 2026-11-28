@@ -36,7 +36,7 @@ Products on hold for missing information are listed in [`OPEN-ITEMS.md`](OPEN-IT
 | Category | Product | Variants built | Status |
 |---|---|---|---|
 | Lighting | Control4 Lux Wired Keypad + Lux 1-gang faceplate | 6 × 1-high buttons (Snow White) | Built |
-| Lighting | Crestron HZ2-KPCN + HZ2-FP-G1 faceplate | Style 1 (5 buttons), textured white | Built (finish to confirm, open item 7) |
+| Lighting | Crestron HZ2-KPCN + HZ2-FP-G1 faceplate | Brushed black, Style 2 (4 buttons + split rocker), engraved, matched to `reference/crestron-hz2-kpcn_reference.png` | Built |
 | Lighting | Dynalite Antumbra Button PAxBPA | 2-, 4- and 6-button, white | Built (finish/button count to confirm, open item 7) |
 | Lighting | zencontrol DALI-2 PIR 5 m | Recessed, white | Built |
 | Lighting | Control4 Contemporary Wired Keypad | — | On hold (open item 1) |
@@ -51,7 +51,9 @@ Blender 5.3's Python module runs the scripts headless (`pip install bpy==5.3.0`,
 ```
 cd models/scripts
 python build_control4_lux_keypad.py --config 1,1,1,1,1,1   # Lux button layout, top to bottom (slots, sum 6)
-python build_crestron_hz2_kpcn.py --finish white            # white | black | almond
+python build_crestron_hz2_kpcn.py --finish brushed-black --style 2 --labels "GOOD MORNING|GOOD NIGHT|RELAX|ENTERTAIN|LIGHTS"
+                                   # finishes: brushed-black/-brass, dark-bronze/-nickel, white, black, almond, glass-white/-black
+                                   # styles 1-6 per the spec sheet; --labels "" for blank buttons
 python build_dynalite_antumbra_button.py --buttons 4        # 2 | 4 | 6
 python build_zencontrol_pir_5m.py
 ```
@@ -65,5 +67,7 @@ Add `--no-render` to rebuild only the `.blend` and `.glb`, or `--samples N` to c
 - **HZ2-FP-G1 faceplate** size (78 × 120 × 10 mm) is from Crestron's product listing, not the
   keypad spec sheet.
 - **Finishes** are matched by eye until official colour values are supplied (open item 6).
-- **Engraving:** buttons are left blank, so the models suit any project. Engraved labels can be
-  added per project.
+- **Engraving:** Lux and Antumbra buttons are blank. The HZ2-KPCN carries the reference image's
+  labels by default (Inter SemiBold, `scripts/fonts/`, SIL Open Font License); change them with `--labels`.
+- **HZ2-KPCN visible window** (46.9 × 73.5 mm) and engraving size were measured from the client
+  reference image; the device's sensor and setup-button strips sit behind the faceplate.
