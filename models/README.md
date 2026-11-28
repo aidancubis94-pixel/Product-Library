@@ -31,15 +31,20 @@ Products on hold for missing information are listed in [`OPEN-ITEMS.md`](OPEN-IT
   emissive so they read as backlit in scene renders; set Emission Strength to 0 for "off".
 - **glTF:** exported Y-up with all modifiers applied.
 
+Current scope: Control4 Contemporary and Lux keypads only.
+
+File names carry the variant, e.g. `control4-lux-wired-keypad_1-1-1-1-1-1_SW-CH` = six single buttons,
+Snow White buttons, Chrome faceplate.
+
 ## Status
 
 | Category | Product | Variants built | Status |
 |---|---|---|---|
-| Lighting | Control4 Lux Wired Keypad + Lux 1-gang faceplate | 6 × 1-high buttons (Snow White) | Built |
+| Lighting | Control4 Lux Wired Keypad + Lux 1-gang faceplate | 6 × 1-high buttons; all 19 Lux finishes (11 colours with matching plate, 8 metal plates with Snow White buttons) | Built |
 | Lighting | Crestron HZ2-KPCN + HZ2-FP-G1 faceplate | Brushed black, Style 2 (4 buttons + split rocker), engraved, matched to `reference/crestron-hz2-kpcn_reference.png` | Built |
 | Lighting | Dynalite Antumbra Button PAxBPA | 2-, 4- and 6-button, white | Built (finish/button count to confirm, open item 7) |
 | Lighting | zencontrol DALI-2 PIR 5 m | Recessed, white | Built |
-| Lighting | Control4 Contemporary Wired Keypad | — | On hold (open item 1) |
+| Lighting | Control4 Contemporary Wired Keypad | — | On hold: faceplate dimensions (open item 1) |
 | Lighting | Optex AP-360B / FX-360 | — | On hold (open items 4, 5) |
 
 Only single-gang keypads are modelled.
@@ -50,7 +55,10 @@ Blender 5.3's Python module runs the scripts headless (`pip install bpy==5.3.0`,
 
 ```
 cd models/scripts
-python build_control4_lux_keypad.py --config 1,1,1,1,1,1   # Lux button layout, top to bottom (slots, sum 6)
+python build_control4_lux_keypad.py --config 1,1,1,1,1,1 --keypad SW --plate SW
+                                   # --config: button heights in slots, top to bottom (sum 6)
+                                   # --keypad: WH LA BL SW BI TP LG SG AU CF MB (button colour)
+                                   # --plate:  any keypad colour, or metal BS BZ AG CH MS SB SN VB (default = keypad colour)
 python build_crestron_hz2_kpcn.py --finish brushed-black --style 2 --labels "GOOD MORNING|GOOD NIGHT|RELAX|ENTERTAIN|LIGHTS"
                                    # finishes: brushed-black/-brass, dark-bronze/-nickel, white, black, almond, glass-white/-black
                                    # styles 1-6 per the spec sheet; --labels "" for blank buttons

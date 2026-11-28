@@ -1,4 +1,4 @@
-"""Control4 Lux Wired Keypad (C4-L-KCB) with Lux 1-gang faceplate, Snow White.
+"""Control4 Lux Wired Keypad (C4-L-KCB) with Lux 1-gang faceplate, in any Lux colour/finish.
 
 Source: spec-sheets/lighting/control4-lux-wired-keypad_C4-L-KCB_specsheet.pdf
   * Faceplate, 1-gang: 76.83 W x 122.29 H x 10.52 D mm (sheet p3)
@@ -7,7 +7,12 @@ Source: spec-sheets/lighting/control4-lux-wired-keypad_C4-L-KCB_specsheet.pdf
   * 6 button slots; buttons can be 1, 2 or 3 slots high, or a 6-slot rocker (sheet p4)
   * Each button has one backlit status dot near its right edge (sheet p3/p4)
 
-Usage:  python build_control4_lux_keypad.py [--config 1,1,1,1,1,1] [--no-render]
+Finishes (sheet p6, "Control4 Lux colors and finishes"). Base colours were sampled from the sheet's
+swatch photos at 300 dpi and adjusted for print/lighting; see models/OPEN-ITEMS.md #6.
+  Keypad colour kits (buttons) and faceplates: the 11 gloss/matte colours.
+  Faceplates only: the 8 metallic finishes.
+
+Usage:  python build_control4_lux_keypad.py [--config 1,1,1,1,1,1] [--keypad SW] [--plate SW] [--no-render]
 """
 import argparse
 import os
@@ -18,6 +23,8 @@ from common import *  # noqa
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--config", default="1,1,1,1,1,1", help="button heights in slots, top to bottom, sum 6")
+ap.add_argument("--keypad", default="SW", help="button colour code (gloss/matte colours only)")
+ap.add_argument("--plate", default=None, help="faceplate finish code (any; default = keypad colour)")
 ap.add_argument("--no-render", action="store_true")
 ap.add_argument("--samples", type=int, default=128)
 args = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
@@ -26,16 +33,59 @@ assert sum(config) == 6, "Lux keypads have 6 slots"
 
 SLUG = "control4-lux-wired-keypad"
 OUT = os.path.join(os.path.dirname(__file__), "..", "lighting", SLUG)
-variant = "-".join(str(c) for c in config)
 
 reset_scene()
 vis = collection("Control4 Lux keypad")
 hid = collection("Control4 Lux keypad - concealed")
 
-# ---- materials (Snow White matched by eye; see models/OPEN-ITEMS.md #6)
-snow = material("Snow White (plate)", srgb("#F2F1EC"), roughness=0.42)
-snow_btn = material("Snow White (button)", srgb("#F4F3EE"), roughness=0.38)
-gap = material("Keypad bezel (shadow)", srgb("#B9B8B2"), roughness=0.6)
+# ---- Lux finishes: code -> (name, kind, hex, roughness)
+#      kind: gloss | matte | metal (brushed) | mirror
+LUX = {
+    "WH": ("White", "gloss", "#EEEDEA", 0.12),
+    "LA": ("Light Almond", "gloss", "#E6E0D5", 0.12),
+    "BL": ("Black", "gloss", "#262628", 0.10),
+    "SW": ("Snow White", "matte", "#EDEDEA", 0.42),
+    "BI": ("Biscuit", "matte", "#EAE5DC", 0.42),
+    "TP": ("Taupe", "matte", "#D6CCC6", 0.42),
+    "LG": ("Light Gray", "matte", "#D9D9DC", 0.42),
+    "SG": ("Stone Gray", "matte", "#BDBCBF", 0.42),
+    "AU": ("Aluminum", "matte-metallic", "#D4D5D6", 0.40),
+    "CF": ("Coffee", "matte", "#3B302D", 0.45),
+    "MB": ("Midnight Black", "matte", "#242223", 0.45),
+    "BS": ("Antique Brass", "metal", "#A58E6A", 0.34),
+    "BZ": ("Antique Bronze", "metal", "#8C6E50", 0.34),
+    "AG": ("Ash Gray", "metal", "#77787A", 0.32),
+    "CH": ("Chrome", "mirror", "#EDEDED", 0.04),
+    "MS": ("Matte Stainless", "metal", "#B9BABB", 0.36),
+    "SB": ("Satin Bronze", "metal", "#A88563", 0.30),
+    "SN": ("Satin Nickel", "metal", "#BBB4AB", 0.30),
+    "VB": ("Venetian Bronze", "metal", "#3E3631", 0.36),
+}
+KEYPAD_COLOURS = [c for c, v in LUX.items() if v[1] not in ("metal", "mirror")]
+assert args.keypad in KEYPAD_COLOURS, f"--keypad must be one of {KEYPAD_COLOURS}"
+plate_code = args.plate or args.keypad
+variant = "-".join(str(c) for c in config) + f"_{args.keypad}-{plate_code}"
+assert plate_code in LUX, f"--plate must be one of {list(LUX)}"
+
+
+def lux_material(code, part):
+    name, kind, hexcol, rough = LUX[code]
+    label = f"Lux {name} ({code}) {part}"
+    if kind == "gloss":
+        return material(label, srgb(hexcol), roughness=rough, coat=0.8)
+    if kind == "matte":
+        return material(label, srgb(hexcol), roughness=rough)
+    if kind == "matte-metallic":
+        return material(label, srgb(hexcol), roughness=rough, metallic=0.55)
+    if kind == "mirror":
+        return material(label, srgb(hexcol), roughness=rough, metallic=1.0)
+    return brushed_metal(label, hexcol, roughness=rough, direction='Z', strength=0.1)
+
+
+plate_mat = lux_material(plate_code, "faceplate")
+btn_mat = lux_material(args.keypad, "button")
+dark_keypad = LUX[args.keypad][2] in ("#262628", "#3B302D", "#242223")
+gap = material("Keypad bezel (shadow)", srgb("#141414" if dark_keypad else "#B9B8B2"), roughness=0.6)
 led = material("Status LED", srgb("#FFFFFF"), roughness=0.3, emission=(1.0, 0.95, 0.85),
                emission_strength=25.0)
 body_mat = material("Keypad body (black ABS)", srgb("#202020"), roughness=0.6)
@@ -51,7 +101,7 @@ cav = rounded_box("cut cavity", PW - 4 * MM, PH - 4 * MM, PD, r=1 * MM,
                   center=(0, -PD / 2 + 2.2 * MM, 0))
 boolean(plate, cav)
 bevel(plate, 0.7 * MM, 4, angle=30)
-link(assign(plate, snow), vis)
+link(assign(plate, plate_mat), vis)
 
 # ---- keypad bezel visible through button gaps
 bezel = rounded_box("Keypad bezel", WW - 0.2 * MM, WH - 0.2 * MM, 2 * MM,
@@ -71,7 +121,7 @@ for i, n in enumerate(config):
     cz = z - h / 2
     b = rounded_box(f"Button {i + 1} ({n} high)", BW, h, BT, r=0.6 * MM,
                     center=(0, front_y + BT / 2, cz), edge_bevel=0.45 * MM, bevel_segments=4)
-    link(assign(b, snow_btn), vis)
+    link(assign(b, btn_mat), vis)
     objs.append(b)
     # status dot(s): rocker gets two (up/down), others one
     dots = [cz + h * 0.32, cz - h * 0.32] if n == 6 else [cz]
