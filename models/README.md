@@ -12,8 +12,11 @@ Products on hold for missing information are listed in [`OPEN-ITEMS.md`](OPEN-IT
 |---|---|
 | `<product>_<variant>.blend` | Editable Blender file: the model plus a studio (backdrop, lights, cameras) |
 | `<product>_<variant>.glb` | Model only (no studio), for linking/appending into scenes or other tools |
-| `renders/<product>_<variant>_front.png` | Straight-on product render, 1600 × 1600 |
-| `renders/<product>_<variant>_three-quarter.png` | Three-quarter product render, 1600 × 1600 |
+| `renders/<product>_<variant>_front.png` | Straight-on product render, 1600 × 1600 (only where rendered) |
+| `renders/<product>_<variant>_three-quarter.png` | Three-quarter product render, 1600 × 1600 (only where rendered) |
+
+New products are built as models only (`--no-render`). Renders are produced when a project
+document or website element needs them: run the product's script without `--no-render`.
 
 ## Conventions for placing models in scenes
 
@@ -44,7 +47,7 @@ Snow White buttons, Chrome faceplate.
 | Lighting | Crestron HZ2-KPCN + HZ2-FP-G1 faceplate | Brushed black, Style 2 (4 buttons + split rocker), engraved, matched to `reference/crestron-hz2-kpcn_reference.png` | Built |
 | Lighting | Dynalite Antumbra Button PAxBPA | 2-, 4- and 6-button, white | Built (finish/button count to confirm, open item 7) |
 | Lighting | zencontrol DALI-2 PIR 5 m | Recessed, white | Built |
-| Lighting | Control4 Contemporary Wired Keypad | — | On hold: faceplate dimensions (open item 1) |
+| Lighting | Control4 Contemporary Wired Keypad + C4-FP1-C faceplate | 6 × 1-high buttons in all 10 colours (matching plate) + Snow White on the 4 metal plates; also 1-1-3-U layout | Built (models only, no renders) |
 | Lighting | Optex AP-360B / FX-360 | — | On hold (open items 4, 5) |
 
 Only single-gang keypads are modelled.
@@ -63,6 +66,9 @@ python build_crestron_hz2_kpcn.py --finish brushed-black --style 2 --labels "GOO
                                    # finishes: brushed-black/-brass, dark-bronze/-nickel, white, black, almond, glass-white/-black
                                    # styles 1-6 per the spec sheet; --labels "" for blank buttons
 python build_dynalite_antumbra_button.py --buttons 4        # 2 | 4 | 6
+python build_control4_contemporary_keypad.py --config 1,1,3,U --keypad SW --plate SW
+                                   # --config: 1/2/3 = single/double/triple high, U = up/down (slots sum 6)
+                                   # --keypad: WH LA IV GR BR BL SW BI AU MB; --plate: also CH MS SN VB
 python build_zencontrol_pir_5m.py
 ```
 
@@ -70,6 +76,9 @@ Add `--no-render` to rebuild only the `.blend` and `.glb`, or `--samples N` to c
 
 ## Source notes
 
+- **Contemporary faceplate:** outer 74.88 × 119.99 mm and subplate 68.89 × 114.00 mm from the C4-FP1-C
+  drawing; depth (6.6 mm + 2.6 mm subplate) and window (34.0 × 62.2 mm, chamfered to 36.8 × 65.0 mm)
+  measured from that drawing, which is printed 1:1. Brown, Gray and Ivory colours are estimates.
 - **Lux faceplate window** (46.8 × 92.3 mm) was measured from the spec-sheet drawing at 300 dpi;
   the sheet gives the outer plate size but not the window.
 - **HZ2-FP-G1 faceplate** size (78 × 120 × 10 mm) is from Crestron's product listing, not the

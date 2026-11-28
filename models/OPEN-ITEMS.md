@@ -6,7 +6,7 @@ Current scope (client instruction): Control4 Contemporary and Lux keypads only.
 
 | # | Product | What's missing | Needed to resolve | Status |
 |---|---|---|---|---|
-| 1 | Control4 Contemporary Wired Keypad (C4-KCB-C) + 1-gang Contemporary faceplate (C4-FP1-C-xx) | Keypad: resolved from the Lighting Design Guide (p70: 43.3 x 104.9 mm, 30.1 mm deep, 21.3 mm behind yoke). Faceplate: outer size, depth and window not published in the design guide, the C4-KCB-C data sheet or the C4-FPx-C installation guide | C4-FP1-C drawing/dimensions (Control4 CAD files at dealer.control4.com design tools), or approval to use the standard Decora screwless 1-gang size | Open (faceplate only) |
+| 1 | Control4 Contemporary Wired Keypad (C4-KCB-C) + C4-FP1-C faceplate | Keypad and faceplate dimensions | Resolved: keypad from Lighting Design Guide p70; faceplate from client-supplied C4-FP1-C drawing (spec-sheets/lighting/control4-contemporary-faceplate_C4-FP1-C_dimensions.pdf) | Closed |
 | 2 | Control4 DS3 2-module door station | No module or assembly dimensions | DS3 data sheet or install guide | Open |
 | 3 | Control4 Lux faceplate and Lux Color Kit | No separate drawings | Resolved: faceplate sizes are on the Lux keypad sheet (p3); window measured from the drawing; Color Kit = button colour | Closed |
 | 4 | Optex AP-360B (flush 360 sensor) | Model not confirmed | Confirm model | Open |
