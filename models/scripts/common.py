@@ -1,0 +1,392 @@
+"""Shared helpers for building product models with Blender's Python module (bpy).
+
+Conventions (so models drop straight into scenes):
+  * Units are metres, real-world scale.
+  * Wall-mounted products: the wall surface is the XZ plane at Y = 0. The product faces -Y
+    (towards the viewer); anything behind the wall (in-wall mechanism) has Y > 0.
+    Origin = centre of the faceplate on the wall surface.
+  * Ceiling-mounted products: the ceiling surface is the XY plane at Z = 0. The product faces -Z.
+    Origin = centre of the flange on the ceiling surface.
+  * Visible parts live in collection "<product>"; parts hidden behind the wall/ceiling live in
+    "<product> - concealed" so scene renders can switch them off.
+"""
+import math
+import os
+
+import bpy  # must be imported before bmesh/mathutils when using the bpy module
+import bmesh
+from mathutils import Vector
+
+MM = 0.001
+
+
+# --------------------------------------------------------------------------- scene
+
+def reset_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.unit_settings.system = 'METRIC'
+    scene.unit_settings.length_unit = 'MILLIMETERS'
+    return scene
+
+
+def collection(name, parent=None):
+    col = bpy.data.collections.get(name) or bpy.data.collections.new(name)
+    parent = parent or bpy.context.scene.collection
+    if col.name not in parent.children:
+        parent.children.link(col)
+    return col
+
+
+def link(obj, col):
+    for c in obj.users_collection:
+        c.objects.unlink(obj)
+    col.objects.link(obj)
+    return obj
+
+
+# --------------------------------------------------------------------------- materials
+
+def material(name, color, roughness=0.5, metallic=0.0, emission=None, emission_strength=0.0,
+             coat=0.0, alpha=1.0, transmission=0.0, ior=1.45):
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+    bsdf.inputs["IOR"].default_value = ior
+    if coat:
+        bsdf.inputs["Coat Weight"].default_value = coat
+    if transmission:
+        bsdf.inputs["Transmission Weight"].default_value = transmission
+    if emission is not None:
+        bsdf.inputs["Emission Color"].default_value = (*emission, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = emission_strength
+    if alpha < 1.0:
+        bsdf.inputs["Alpha"].default_value = alpha
+    mat.diffuse_color = (*color, 1.0)
+    return mat
+
+
+def srgb(hexstr):
+    """'#F2F1EC' -> linear RGB tuple."""
+    hexstr = hexstr.lstrip('#')
+    out = []
+    for i in (0, 2, 4):
+        c = int(hexstr[i:i + 2], 16) / 255.0
+        out.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    return tuple(out)
+
+
+def assign(obj, mat):
+    obj.data.materials.clear()
+    obj.data.materials.append(mat)
+    return obj
+
+
+# --------------------------------------------------------------------------- geometry
+
+def _rounded_rect_points(w, h, r, seg):
+    r = max(0.0, min(r, w / 2 - 1e-6, h / 2 - 1e-6))
+    if r <= 0:
+        return [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+    pts = []
+    corners = [(w / 2 - r, -h / 2 + r, -90), (w / 2 - r, h / 2 - r, 0),
+               (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180)]
+    for cx, cy, a0 in corners:
+        for i in range(seg + 1):
+            a = math.radians(a0 + 90 * i / seg)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def rounded_box(name, w, h, d, r=0.0, seg=8, center=(0, 0, 0), axis='Y', edge_bevel=0.0,
+                bevel_segments=3):
+    """Prism with a rounded-rectangle footprint.
+
+    axis='Y': footprint in XZ (w along X, h along Z), extruded d along Y (wall products).
+    axis='Z': footprint in XY (w along X, h along Y), extruded d along Z.
+    center is the centre of the solid.
+    """
+    pts = _rounded_rect_points(w, h, r, seg)
+    bm = bmesh.new()
+    front, back = [], []
+    for (u, v) in pts:
+        if axis == 'Y':
+            front.append(bm.verts.new((u, -d / 2, v)))
+            back.append(bm.verts.new((u, d / 2, v)))
+        else:
+            front.append(bm.verts.new((u, v, -d / 2)))
+            back.append(bm.verts.new((u, v, d / 2)))
+    f1 = bm.faces.new(front)
+    f2 = bm.faces.new(list(reversed(back)))
+    n = len(pts)
+    for i in range(n):
+        bm.faces.new((front[i], back[i], back[(i + 1) % n], front[(i + 1) % n]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = center
+    if edge_bevel > 0:
+        bevel(obj, edge_bevel, bevel_segments)
+    smooth(obj)
+    return obj
+
+
+def cylinder(name, radius, depth, center=(0, 0, 0), axis='Z', verts=64, edge_bevel=0.0,
+             bevel_segments=3):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=verts,
+                          radius1=radius, radius2=radius, depth=depth)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    if axis == 'Y':
+        obj.rotation_euler = (math.radians(90), 0, 0)
+    elif axis == 'X':
+        obj.rotation_euler = (0, math.radians(90), 0)
+    obj.location = center
+    if edge_bevel > 0:
+        bevel(obj, edge_bevel, bevel_segments)
+    smooth(obj)
+    return obj
+
+
+def dome(name, radius, height, center=(0, 0, 0), direction=-1, segments=64, rings=16):
+    """Spherical cap with base circle of `radius` at `center`, bulging `height` along Z*direction."""
+    sphere_r = (radius ** 2 + height ** 2) / (2 * height)
+    bm = bmesh.new()
+    base = []
+    rings_v = []
+    for j in range(rings + 1):
+        t = j / rings
+        z = height * t
+        rr = math.sqrt(max(sphere_r ** 2 - (sphere_r - height + z) ** 2, 0.0))
+        ring = []
+        if j == rings:
+            ring = [bm.verts.new((0, 0, z * direction))]
+        else:
+            for i in range(segments):
+                a = 2 * math.pi * i / segments
+                ring.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z * direction)))
+        rings_v.append(ring)
+    for j in range(rings):
+        a, b = rings_v[j], rings_v[j + 1]
+        for i in range(segments):
+            if len(b) == 1:
+                bm.faces.new((a[i], a[(i + 1) % segments], b[0]))
+            else:
+                bm.faces.new((a[i], a[(i + 1) % segments], b[(i + 1) % segments], b[i]))
+    bm.faces.new(list(reversed(rings_v[0])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = center
+    smooth(obj)
+    return obj
+
+
+def bevel(obj, width, segments=3, angle=35):
+    mod = obj.modifiers.new("Bevel", 'BEVEL')
+    mod.width = width
+    mod.segments = segments
+    mod.limit_method = 'ANGLE'
+    mod.angle_limit = math.radians(angle)
+    mod.harden_normals = False
+    return mod
+
+
+def smooth(obj, angle=35):
+    mesh = obj.data
+    for p in mesh.polygons:
+        p.use_smooth = True
+    # auto-smooth equivalent in Blender 4.1+: smooth by angle modifier via geometry nodes asset
+    # is not available headless, so split sharp edges instead.
+    mod = obj.modifiers.get("EdgeSplit") or obj.modifiers.new("EdgeSplit", 'EDGE_SPLIT')
+    mod.split_angle = math.radians(angle)
+    mod.use_edge_sharp = False
+    return obj
+
+
+def boolean(target, cutter, op='DIFFERENCE', apply=True, keep_cutter=False):
+    mod = target.modifiers.new("Bool_" + cutter.name, 'BOOLEAN')
+    mod.operation = op
+    mod.object = cutter
+    mod.solver = 'EXACT'
+    # booleans must run before bevel / edge split
+    idx = target.modifiers.find(mod.name)
+    if idx > 0:
+        target.modifiers.move(idx, 0)
+    if apply:
+        apply_modifier(target, mod.name)
+    if not keep_cutter:
+        bpy.data.objects.remove(cutter, do_unlink=True)
+    else:
+        cutter.hide_render = True
+        cutter.hide_viewport = True
+    return target
+
+
+def apply_modifier(obj, name):
+    bpy.context.view_layer.objects.active = obj
+    with bpy.context.temp_override(object=obj, active_object=obj, selected_objects=[obj]):
+        bpy.ops.object.modifier_apply(modifier=name)
+
+
+def text_mesh(name, body, size, center, rot=(math.radians(90), 0, 0), depth=0.0,
+              align='CENTER', font_path=None):
+    cu = bpy.data.curves.new(name, 'FONT')
+    cu.body = body
+    cu.size = size
+    cu.extrude = depth
+    cu.align_x = align
+    cu.align_y = 'CENTER'
+    if font_path and os.path.exists(font_path):
+        cu.font = bpy.data.fonts.load(font_path)
+    obj = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = center
+    obj.rotation_euler = rot
+    # convert to mesh so it exports to glTF
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(obj.evaluated_get(deps))
+    mobj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(mobj)
+    mobj.matrix_world = obj.matrix_world.copy()
+    bpy.data.objects.remove(obj, do_unlink=True)
+    return mobj
+
+
+def parent_all(root_name, objs):
+    root = bpy.data.objects.new(root_name, None)
+    root.empty_display_type = 'PLAIN_AXES'
+    root.empty_display_size = 0.02
+    objs[0].users_collection[0].objects.link(root)
+    for o in objs:
+        o.parent = root
+    return root
+
+
+# --------------------------------------------------------------------------- render + export
+
+def studio(mount='wall', wall_color='#CFCBC4', size_hint=0.12):
+    """Neutral product studio. Adds a wall (or ceiling) backdrop at the mounting surface."""
+    scene = bpy.context.scene
+    world = bpy.data.worlds.new("Studio") if not scene.world else scene.world
+    scene.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.9, 0.9, 0.9, 1)
+    bg.inputs["Strength"].default_value = 0.35
+
+    studio_col = collection("Studio")
+    wall_mat = material("Studio wall", srgb(wall_color), roughness=0.9)
+    span = size_hint * 12
+    if mount == 'wall':
+        wall = rounded_box("Backdrop wall", span, span, 0.01, center=(0, 0.005, 0))
+    else:
+        wall = rounded_box("Backdrop ceiling", span, span, 0.01, axis='Z', center=(0, 0, 0.005))
+    link(assign(wall, wall_mat), studio_col)
+
+    def area(name, loc, target, power, size, color=(1, 1, 1)):
+        ld = bpy.data.lights.new(name, 'AREA')
+        ld.energy = power
+        ld.size = size
+        ld.color = color
+        lo = bpy.data.objects.new(name, ld)
+        studio_col.objects.link(lo)
+        lo.location = loc
+        direction = Vector(target) - Vector(loc)
+        lo.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
+        return lo
+
+    s = size_hint
+    if mount == 'wall':
+        area("Key", (-4 * s, -6 * s, 4 * s), (0, 0, 0), 60 * s / 0.12, 3 * s, (1.0, 0.97, 0.93))
+        area("Fill", (5 * s, -6 * s, 0.5 * s), (0, 0, 0), 22 * s / 0.12, 4 * s, (0.93, 0.96, 1.0))
+        area("Top", (0, -2 * s, 7 * s), (0, 0, 0), 25 * s / 0.12, 3 * s)
+    else:
+        area("Key", (-4 * s, -4 * s, -6 * s), (0, 0, 0), 60 * s / 0.12, 3 * s, (1.0, 0.97, 0.93))
+        area("Fill", (5 * s, 3 * s, -5 * s), (0, 0, 0), 22 * s / 0.12, 4 * s, (0.93, 0.96, 1.0))
+        area("Rim", (0, 7 * s, -2 * s), (0, 0, 0), 25 * s / 0.12, 3 * s)
+    return studio_col
+
+
+def camera(name, loc, target, lens=85, ortho_scale=None):
+    cd = bpy.data.cameras.new(name)
+    cd.lens = lens
+    cd.clip_start = 0.001
+    if ortho_scale:
+        cd.type = 'ORTHO'
+        cd.ortho_scale = ortho_scale
+    co = bpy.data.objects.new(name, cd)
+    collection("Studio").objects.link(co)
+    co.location = loc
+    co.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    return co
+
+
+def render(path, cam, res=1600, samples=128, exposure=-0.9):
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = True
+    try:
+        scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+    except TypeError:
+        pass
+    scene.render.resolution_x = res
+    scene.render.resolution_y = res
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+    scene.view_settings.exposure = exposure
+    scene.render.image_settings.file_format = 'PNG'
+    scene.camera = cam
+    scene.render.filepath = path
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.ops.render.render(write_still=True)
+
+
+def export(blend_path, glb_path, product_collections):
+    os.makedirs(os.path.dirname(blend_path), exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=blend_path, compress=True)
+    # GLB: product only (no studio), all modifiers applied
+    studio_col = bpy.data.collections.get("Studio")
+    if studio_col:
+        bpy.context.view_layer.layer_collection.children["Studio"].exclude = True
+    bpy.ops.export_scene.gltf(filepath=glb_path, export_format='GLB', use_active_collection=False,
+                              use_visible=True, export_apply=True, export_yup=True)
+    if studio_col:
+        bpy.context.view_layer.layer_collection.children["Studio"].exclude = False
+
+
+def dims_report(objs):
+    deps = bpy.context.evaluated_depsgraph_get()
+    mn = Vector((1e9,) * 3)
+    mx = Vector((-1e9,) * 3)
+    for o in objs:
+        if o.type != 'MESH':
+            continue
+        ev = o.evaluated_get(deps)
+        for v in ev.data.vertices:
+            w = ev.matrix_world @ v.co
+            mn = Vector(map(min, mn, w))
+            mx = Vector(map(max, mx, w))
+    size = (mx - mn) * 1000
+    return {"min_mm": [round(c * 1000, 2) for c in mn], "max_mm": [round(c * 1000, 2) for c in mx],
+            "size_mm": [round(c, 2) for c in size]}
