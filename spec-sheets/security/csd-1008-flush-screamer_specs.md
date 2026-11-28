@@ -1,8 +1,8 @@
 # CSD-1008 Flush Mount Screamer, 12 V DC
 
-No manufacturer datasheet is published. Figures below are from the product listing
-(CSD product page https://www.csd.com.au/products/CSD-1008 and the POSMarket listing);
-confirm against the product page before quoting.
+No manufacturer datasheet is published. Figures below are confirmed against the CSD
+(Wesco) product page, https://www.csd.com.au/products/CSD-1008, saved as
+`csd-1008-flush-screamer_product-page.pdf`.
 
 | Spec | Value |
 |---|---|
@@ -13,3 +13,4 @@ confirm against the product page before quoting.
 | Dimensions | 75 mm W x 50 mm D |
 | Mounting hole | 50 mm |
 | Mounting | Ceiling, flush |
+| Features | Easy recess into ceiling; smart, discreet aesthetic |
