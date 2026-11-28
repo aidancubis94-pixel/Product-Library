@@ -1,0 +1,35 @@
+category,item,model,finish_mounting,status,files,notes
+Lighting,Keypad (standard),Control4 Contemporary Wired Keypad C4-KCB-C + 1-gang faceplate,"Snow White, wall",found,lighting/control4-contemporary-wired-keypad_C4-KCB-C_datasheet.pdf,
+Lighting,Keypad (premium),Control4 Lux Wired Keypad C4-L-KCB + Lux faceplate + Lux Color Kit,"Snow White, wall",found,lighting/control4-lux-wired-keypad_C4-L-KCB_specsheet.pdf; lighting/control4-lux-wired-keypad_installation-guide.pdf,Faceplate and Color Kit have no separate sheets
+Lighting,Keypad (Dynalite),Dynalite Antumbra Button US/ANZ PAxBPA,Wall,found,lighting/dynalite-antumbra-button-ANZ_PAxBPA_specsheet-R30.pdf,This is the install sheet (Rev 30); the R23 spec sheet link is dead
+Lighting,Keypad (Crestron),Crestron HZ2-KPCN,Wall,found,lighting/crestron-HZ2-KPCN_specsheet.pdf,
+Lighting,DALI sensor,zencontrol DALI-2 PIR 5 m (zc-pir-5m),Ceiling,missing,,zencontrol.com blocks automated downloads: https://zencontrol.com/wp-content/uploads/products/datasheets/DALI_PIR_sensors_Leaflet_Datasheet_w.pdf
+Lighting,360 sensor (flush),Optex AP-360B (to confirm),"Ceiling, recessed",partial,lighting/optex-AP-360B_manual.pdf,Install manual only (has specs); datasheet host blocked
+Lighting,360 sensor (surface),Optex FX-360 (to confirm),"Ceiling, surface",partial,lighting/optex-FX-360_installation.pdf,Install instructions only
+Audio visual,In-ceiling speaker,DALI Phantom E-60 / E-80 / E-60 S,Ceiling,partial,audio-visual/dali-phantom-E-series_catalogue-DE.pdf,German-language catalogue only; no English spec sheet found
+Audio visual,Invisible speaker,Stealth Acoustics LR116,"Wall or ceiling, plastered over",missing,,Only copy found is on iear.be which blocks downloads: https://iear.be/docs/spec-sheet/200300.pdf
+Audio visual,Outdoor speaker,DALI Phantom E-80 WR,Outdoor,found,audio-visual/dali-phantom-E-80-WR_brochure.pdf,
+Audio visual,Outdoor speaker,Triad OD26,Outdoor,found,audio-visual/triad-OD25-OD26_datasheet.pdf,Combined OD25/OD26 sheet
+Audio visual,Soundbar,Sonos Arc Ultra,Black,found,audio-visual/sonos-arc-ultra_factsheet.pdf,
+Audio visual,Subwoofer,Sonos Sub 4,Black,found,audio-visual/sonos-sub-4_factsheet.pdf,
+Audio visual,Subwoofer,Episode Mega S 10in ES-SUB-MEGA-S10-BLK,Matte Black,found,audio-visual/episode-mega-subwoofer-family_cutsheet.pdf; audio-visual/episode-mega-subwoofer_manual.pdf,Family cutsheet covers S10
+Audio visual,TV mount,Strong Carbon Large Dual-Arm SM-CB-ART2-L,Wall,found,audio-visual/strong-carbon-series_cutsheet.pdf; audio-visual/strong-carbon-SM-CB-ART2-L_manual.pdf,
+Audio visual,TV recess box,Strong VersaBox Pro 8x14 SM-RBX-PRO-8-BLK,In-wall,found,audio-visual/strong-versabox-pro-8_SM-RBX-PRO-8_drawing.pdf; audio-visual/strong-versabox-pro-8_SM-RBX-PRO-8_manual.pdf,
+Touchscreens & intercom,Touchscreen (Control4),Control4 T5 In-Wall 8in C4-T5IW8 / 11in C4-T5IW11,"Midnight Black, in-wall",missing,,No public T5 data sheet found yet (launched 2026)
+Touchscreens & intercom,Touchscreen (Crestron 8in),Crestron TSW-880,"Black or White, wall",partial,touchscreens-intercom/crestron-TSW-X80_division27-spec.docx,Specifier doc only; TSW-880 spec sheet not found
+Touchscreens & intercom,Touchscreen (Crestron 10in),Crestron TSW-1080,"Black or White, wall",partial,touchscreens-intercom/crestron-TSW-1080-GV_specsheet.pdf; touchscreens-intercom/crestron-TSW-X80_division27-spec.docx,GV (government) variant sheet: same hardware minus mic
+Touchscreens & intercom,Multisurface kit,Crestron TSW-880/1080-MSMK,Wall,missing,,No spec sheet found
+Touchscreens & intercom,Door station (standard),Control4 Chime Video Doorbell PoE C4-VDB-E,Black,found,touchscreens-intercom/control4-chime-video-doorbell_datasheet.pdf,
+Touchscreens & intercom,Door station (premium),Control4 DS3 2-module,Wall,partial,touchscreens-intercom/control4-DS2-DS3-module-configuration-guide.pdf,Configuration guide; no DS3 data sheet found
+Security & access,Alarm keypad,Inner Range EliteX Standard IR-995400,Wall,found,security/inner-range-EliteX-995400_datasheet.pdf; security/inner-range-EliteX-995400_installation.pdf,
+Security & access,PIR,Bosch Blue Line Gen2 12 m Pet Immune ISC-BPR2-WP12,Wall / corner,missing,,Bosch CDN failed (502): https://cdn.commerce.boschsecurity.com/public/documents/BlueLine_Gen_2_Data_sheet_enUS_2603228171.pdf
+Security & access,Codepad / reader,Inner Range SIFER keypad IR-994725,Wall,found,security/inner-range-SIFER-keypad-994725_datasheet.pdf; security/inner-range-SIFER-keypad-994725_installation.pdf,
+Security & access,Screamer,CSD-1008 flush 12 V,"Ceiling, flush",missing,,No datasheet published; retailer specs: 12 VDC 110 mA 105 dB 75 mm W x 50 mm D 50 mm hole
+Security & access,Siren & strobe,X2 Combo Siren & Strobe X2-SIREN-001,Outdoor,found,security/x2-combo-siren-strobe_X2-SIREN-001_datasheet.pdf,
+Security & access,Door reed,Recessed steel door reed 19 mm CSD-2002,"White, flush",found,security/csd-2002-recessed-steel-door-reed-19mm_datasheet.pdf,
+Security & access,Roller door reed,CSD-2000,Floor,found,security/csd-2000-roller-door-reed_datasheet.pdf,
+Network & cameras,WAP,Ubiquiti U7-Pro,Ceiling,found,network-cameras/ubiquiti-U7-Pro_datasheet.pdf,
+Network & cameras,WAP,Araknis AN-520-AP-I,Ceiling,found,network-cameras/araknis-AN-520-AP-I_datasheet.pdf,
+Network & cameras,WAP,Araknis AN-530-AP-I,Ceiling,missing,,No public cut sheet found
+Network & cameras,Camera,Luma 520 5MP turret LUM-520-IP-TFB/W,"White, outdoor",found,network-cameras/luma-520-turret-LUM-520-IP-TF_cutsheet.pdf,
+Network & cameras,Camera,Luma 820 8MP turret LUM-820-IP-TFB/W,"White, outdoor",found,network-cameras/luma-820-turret-LUM-820-IP-TF_cutsheet.pdf,
