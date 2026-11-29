@@ -50,8 +50,8 @@ LUX = {
     "LG": ("Light Gray", "matte", "#D9D9DC", 0.42),
     "SG": ("Stone Gray", "matte", "#BDBCBF", 0.42),
     "AU": ("Aluminum", "matte-metallic", "#D4D5D6", 0.40),
-    "CF": ("Coffee", "matte", "#3B302D", 0.45),
-    "MB": ("Midnight Black", "matte", "#242223", 0.45),
+    "CF": ("Coffee", "matte", "#251C1A", 0.45),
+    "MB": ("Midnight Black", "matte", "#151414", 0.45),
     "BS": ("Antique Brass", "metal", "#A58E6A", 0.34),
     "BZ": ("Antique Bronze", "metal", "#8C6E50", 0.34),
     "AG": ("Ash Gray", "metal", "#77787A", 0.32),
@@ -74,6 +74,8 @@ def lux_material(code, part):
     if kind == "gloss":
         return material(label, srgb(hexcol), roughness=rough, coat=0.8)
     if kind == "matte":
+        if code in ("CF", "MB"):  # dark satin: soften the sheen so it doesn't read grey under studio lights
+            return material(label, srgb(hexcol), roughness=0.62, specular=0.22)
         return material(label, srgb(hexcol), roughness=rough)
     if kind == "matte-metallic":
         return material(label, srgb(hexcol), roughness=rough, metallic=0.55)
@@ -84,7 +86,7 @@ def lux_material(code, part):
 
 plate_mat = lux_material(plate_code, "faceplate")
 btn_mat = lux_material(args.keypad, "button")
-dark_keypad = LUX[args.keypad][2] in ("#262628", "#3B302D", "#242223")
+dark_keypad = args.keypad in ("BL", "CF", "MB")
 gap = material("Keypad bezel (shadow)", srgb("#141414" if dark_keypad else "#B9B8B2"), roughness=0.6)
 led = material("Status LED", srgb("#FFFFFF"), roughness=0.3, emission=(1.0, 0.95, 0.85),
                emission_strength=25.0)

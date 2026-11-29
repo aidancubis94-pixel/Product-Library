@@ -46,7 +46,7 @@ C4 = {
     "SW": ("Snow White", "matte", "#EDEDEA", 0.42),
     "BI": ("Biscuit", "matte", "#EAE5DC", 0.42),
     "AU": ("Aluminum", "matte-metallic", "#D4D5D6", 0.40),
-    "MB": ("Midnight Black", "matte", "#242223", 0.45),
+    "MB": ("Midnight Black", "matte", "#151414", 0.45),
     "CH": ("Chrome", "mirror", "#EDEDED", 0.04),
     "MS": ("Matte Stainless", "metal", "#B9BABB", 0.36),
     "SN": ("Satin Nickel", "metal", "#BBB4AB", 0.30),
@@ -68,6 +68,8 @@ def c4_material(code, part):
     if kind == "gloss":
         return material(label, srgb(hexcol), roughness=rough, coat=0.8)
     if kind == "matte":
+        if code in ("CF", "MB"):  # dark satin: soften the sheen so it doesn't read grey under studio lights
+            return material(label, srgb(hexcol), roughness=0.62, specular=0.22)
         return material(label, srgb(hexcol), roughness=rough)
     if kind == "matte-metallic":
         return material(label, srgb(hexcol), roughness=rough, metallic=0.55)

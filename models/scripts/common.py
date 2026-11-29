@@ -48,7 +48,7 @@ def link(obj, col):
 # --------------------------------------------------------------------------- materials
 
 def material(name, color, roughness=0.5, metallic=0.0, emission=None, emission_strength=0.0,
-             coat=0.0, alpha=1.0, transmission=0.0, ior=1.45):
+             coat=0.0, alpha=1.0, transmission=0.0, ior=1.45, specular=0.5):
     mat = bpy.data.materials.get(name)
     if mat:
         return mat
@@ -59,6 +59,7 @@ def material(name, color, roughness=0.5, metallic=0.0, emission=None, emission_s
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["IOR"].default_value = ior
+    bsdf.inputs["Specular IOR Level"].default_value = specular
     if coat:
         bsdf.inputs["Coat Weight"].default_value = coat
     if transmission:
