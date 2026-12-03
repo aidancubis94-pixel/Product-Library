@@ -459,3 +459,97 @@ def chevron(name, width, height, stroke, center, up=True, depth=0.05 * MM):
     bpy.context.scene.collection.objects.link(obj)
     obj.location = center
     return obj
+
+
+def image_material(name, image_path, emission_strength=0.0, roughness=0.2, coat=0.0):
+    """Material using an image as base colour (and emission, for lit screens)."""
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(image_path)
+    tex.extension = 'CLIP'
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = roughness
+    if coat:
+        bsdf.inputs["Coat Weight"].default_value = coat
+    if emission_strength:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = emission_strength
+    return mat
+
+
+def planar_uv(obj, axis='Y'):
+    """Project UVs flat onto the face plane (0-1 over the object's bounding box)."""
+    me = obj.data
+    if not me.uv_layers:
+        me.uv_layers.new()
+    uv = me.uv_layers.active.data
+    xs = [v.co.x for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    zs = [v.co.z for v in me.vertices]
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            co = me.vertices[me.loops[li].vertex_index].co
+            if axis == 'Y':
+                u = (co.x - min(xs)) / (max(xs) - min(xs))
+                v = (co.z - min(zs)) / (max(zs) - min(zs))
+            else:
+                u = (co.x - min(xs)) / (max(xs) - min(xs))
+                v = (co.y - min(ys)) / (max(ys) - min(ys))
+            uv[li].uv = (u, v)
+
+
+def perforated(name, hexcolor, scale=900.0, roughness=0.55):
+    """Fine perforated-metal grille: dark dots via a dot pattern on a flat colour."""
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.feature = 'F1'
+    vor.inputs["Scale"].default_value = scale
+    vor.inputs["Randomness"].default_value = 0.0
+    nt.links.new(coord.outputs["Object"], vor.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.18
+    ramp.color_ramp.elements[0].color = (0.05, 0.05, 0.05, 1)
+    ramp.color_ramp.elements[1].position = 0.24
+    ramp.color_ramp.elements[1].color = (*srgb(hexcolor), 1)
+    nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = roughness
+    mat.diffuse_color = (*srgb(hexcolor), 1.0)
+    return mat
+
+
+def finish(slug, category, vis, hid, objs, hidden, root_name, mount='wall', variant=None,
+           no_render=True, samples=128, size_hint=0.13, front=None, tq=None):
+    """Parent, report, optionally render, and export a product."""
+    out = os.path.join(os.path.dirname(__file__), "..", category, slug)
+    root = parent_all(root_name, objs + hidden)
+    link(root, vis)
+    print("DIMS visible:", dims_report(objs))
+    name = slug + (f"_{variant}" if variant else "")
+    if not no_render:
+        studio(mount, size_hint=size_hint)
+        s = size_hint / 0.13
+        if mount == 'wall':
+            fc = camera("Cam front", (0, -0.62 * s, 0), (0, 0, 0), lens=135)
+            tc = camera("Cam three-quarter", (-0.30 * s, -0.50 * s, 0.14 * s), (0, -0.004, 0), lens=135)
+        else:
+            fc = camera("Cam front", (0, 0, -0.62 * s), (0, 0, 0), lens=135)
+            tc = camera("Cam three-quarter", (-0.30 * s, -0.40 * s, -0.36 * s), (0, 0, -0.004), lens=135)
+        render(os.path.join(out, "renders", f"{name}_front.png"), fc, samples=samples)
+        render(os.path.join(out, "renders", f"{name}_three-quarter.png"), tc, samples=samples)
+    export(os.path.join(out, f"{name}.blend"), os.path.join(out, f"{name}.glb"), [vis, hid])
+    print("SAVED", name)
+    return root

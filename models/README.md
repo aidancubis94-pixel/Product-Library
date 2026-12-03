@@ -34,7 +34,8 @@ document or website element needs them: run the product's script without `--no-r
   emissive so they read as backlit in scene renders; set Emission Strength to 0 for "off".
 - **glTF:** exported Y-up with all modifiers applied.
 
-Current scope: Control4 Contemporary and Lux keypads only.
+Scope: the Control4 Contemporary and Lux keypads, plus the products needed for project room scenes (first
+used for the 6A Hillside Ave FF&E schedule, `../projects/6a-hillside-ave/`).
 
 File names carry the variant, e.g. `control4-lux-wired-keypad_1-1-1-1-1-1_SW-CH` = six single buttons,
 Snow White buttons, Chrome faceplate.
@@ -49,6 +50,16 @@ Snow White buttons, Chrome faceplate.
 | Lighting | zencontrol DALI-2 PIR 5 m | Recessed, white | Built |
 | Lighting | Control4 Contemporary Wired Keypad + C4-FP1-C faceplate | 6 × 1-high buttons in all 10 colours (matching plate) + Snow White on the 4 metal plates; also 1-1-3-U layout | Built (models only, no renders) |
 | Lighting | Optex AP-360B / FX-360 | — | On hold (open items 4, 5) |
+| Touchscreens | Control4 T5 8" in-wall (C4-T5IW8) | WH (white gloss trim); MB available | Built (models only) |
+| Touchscreens | Control4 Chime video doorbell (C4-VDB-E) | BL; SN available | Built (models only) |
+| Audio visual | DALI Phantom E-series round grille | E-80 (Ø294); E-60 (Ø258) available | Built (models only) |
+| Audio visual | Triad OD26 on bracket | white; black available | Built (models only) |
+| Network & cameras | Luma 820/520 turret | white; black available | Built (models only) |
+| Network & cameras | Araknis AN-520-AP-I | white | Built (models only) |
+| Security | Inner Range SIFER keypad (IR-994725) | black | Built (models only) |
+| Security | Inner Range EliteX (IR-995400) | as supplied | Built (models only) |
+| Security | X2 dome exit button (X2-EXIT-011) | stainless | Built (models only; size from the schedule, no sheet) |
+| Security | Bosch Blue Line Gen2 PIR | white | Built (models only) |
 
 Only single-gang keypads are modelled.
 
@@ -70,9 +81,22 @@ python build_control4_contemporary_keypad.py --config 1,1,3,U --keypad SW --plat
                                    # --config: 1/2/3 = single/double/triple high, U = up/down (slots sum 6)
                                    # --keypad: WH LA IV GR BR BL SW BI AU MB; --plate: also CH MS SN VB
 python build_zencontrol_pir_5m.py
+python build_control4_t5_8in.py --finish WH          # WH | MB
+python build_control4_chime.py --finish BL           # BL | SN
+python build_dali_phantom_e_ceiling.py --finish E-80 # E-80 | E-60
+python build_triad_od26.py --finish white            # white | black
+python build_luma_turret.py --finish white           # white | black
+python build_araknis_an520_ap.py
+python build_inner_range_sifer.py
+python build_inner_range_elitex.py
+python build_x2_exit_button.py
+python build_bosch_blue_line_gen2.py
 ```
 
-Add `--no-render` to rebuild only the `.blend` and `.glb`, or `--samples N` to change render quality.
+The newer scripts build the model only by default; add `--render` for studio renders. The older keypad and
+sensor scripts render by default and take `--no-render`.
+
+`--samples N` changes render quality. The T5 screen image is `scripts/screens/touchscreen-home.png` (generic, not the Control4 UI).
 
 ## Source notes
 
