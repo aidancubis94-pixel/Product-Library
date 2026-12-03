@@ -49,7 +49,8 @@ Snow White buttons, Chrome faceplate.
 | Lighting | Dynalite Antumbra Button PAxBPA | 2-, 4- and 6-button, white | Built (finish/button count to confirm, open item 7) |
 | Lighting | zencontrol DALI-2 PIR 5 m | Recessed, white | Built |
 | Lighting | Control4 Contemporary Wired Keypad + C4-FP1-C faceplate | 6 × 1-high buttons in all 10 colours (matching plate) + Snow White on the 4 metal plates; also 1-1-3-U layout | Built (models only, no renders) |
-| Lighting | Optex AP-360B / FX-360 | — | On hold (open items 4, 5) |
+| Security | Optex AP-360B recessed 360° PIR | white | Built (models only) |
+| Lighting | Optex FX-360 | — | On hold (open item 5) |
 | Touchscreens | Control4 T5 8" in-wall (C4-T5IW8) | WH (white gloss trim); MB available | Built (models only) |
 | Touchscreens | Control4 Chime video doorbell (C4-VDB-E) | BL; SN available | Built (models only) |
 | Audio visual | DALI Phantom E-series round grille | E-80 (Ø294); E-60 (Ø258) available | Built (models only) |
@@ -91,6 +92,7 @@ python build_inner_range_sifer.py
 python build_inner_range_elitex.py
 python build_x2_exit_button.py
 python build_bosch_blue_line_gen2.py
+python build_optex_ap360b.py
 ```
 
 The newer scripts build the model only by default; add `--render` for studio renders. The older keypad and

@@ -18,8 +18,10 @@ Room scenes and cover image for the *FF&E Schedule: Automation and Security Fitt
    * ceiling scenes: 75 degree field of view (solved from the study corner, `scripts/solve_corner.py`) and the
      2.6 m ceiling (FCL 2600 AFFL on the RCPs);
    * the mounting surface is a shadow catcher, and exposure is calibrated against the plate's own wall brightness.
-3. **Composite** (`scripts/build_scenes.sh`): product layer over the plate, cropped to the schedule's frame,
-   with a gold ring on the small fittings (as in the 2A Allen Ave schedule).
+3. **Composite** (`scripts/build_scenes.sh`): product layer over the plate, cropped in close on the products
+   to the schedule's frame. The products are rendered at twice the plate's resolution and the plate is upscaled
+   with Higgsfield (4K) to match, so the close crops stay sharp. (`layers/` and `plates/up/` are regenerable and
+   not committed; without `plates/up/` the composite falls back to a Lanczos upscale.)
 4. **PDF** (`scripts/build_schedule_pdf.py`): the cover background image is swapped for the house render
    (upscaled 4x with Higgsfield); scenes are laid over the "Room scene to follow" frames; captions and footnotes are
    rewritten in the document's embedded Montserrat.
@@ -32,15 +34,18 @@ Room scenes and cover image for the *FF&E Schedule: Automation and Security Fitt
 | 6 | Covered terrace | Triad OD26 white x2 | approximate |
 | 7 | Terrace soffit | Luma 820 turret, white | approximate |
 | 8 | Front entry pier | Control4 Chime, black | to scale (2.4 m door) |
-| 9 | Street gate pier / inside the front door | Inner Range SIFER; EliteX + X2 exit button | to scale (2.1 m gate, 2.4 m door) |
-| 10 | Study corner | Bosch Blue Line Gen2 + zencontrol PIR | approximate |
-| 11 | Master bedroom ceiling | Araknis AN-520-AP-I | approximate |
+| 9 | Street gate pier / laundry cupboard | Inner Range SIFER; EliteX (1500) above X2 exit button (1100) | to scale (2.1 m gate, 900 mm bench) |
+| 10 | Study wall/ceiling corner; master bedroom ceiling (two images) | Bosch Blue Line Gen2; Optex AP-360B | approximate |
+| 11 | Study cupboard, back panel | Araknis AN-520-AP-I | approximate |
+
+Plates: p1 entry hall, p2 kitchen, p3 living ceiling, p4 terrace, p5 soffit, p6 front entry, p7 gate,
+p9 study corner, p10 master bedroom, p11 laundry, p12 study cupboard.
 
 ## Rebuild
 
 ```
 cd scripts
-for s in 01-keypad 02-touchscreen 03-speakers 04-outdoor 05-camera 06-doorbell 07a-reader 07b-alarm 08-sensors 09-access-point; do
+for s in 01-keypad 02-touchscreen 03-speakers 04-outdoor 05-camera 06-doorbell 07a-reader 07b-alarm 08a-bosch 08b-optex 09-access-point; do
   python place_products.py $s      # Blender (bpy 5.3) python; writes layers/<scene>_layer.png
 done
 ./build_scenes.sh                  # PIL; writes scenes/<scene>.jpg

@@ -184,7 +184,10 @@ exposure = math.log2(max(lum(target), 1e-4) / max(lum(got), 1e-4)) + S.get("expo
 print("CALIB plate", np.round(target, 3), "render", np.round(got, 3), "exposure", round(exposure, 2), "at", int(pu), int(pv))
 bpy.data.objects.remove(patch, do_unlink=True)
 
-# ---- final render: only the region around the products
+# ---- final render: only the region around the products, at `scale` x the plate resolution so the
+# products stay sharp when the composite is cropped in on them (composite.py upscales the plate to match)
+k = S.get("scale", 2)
+r.resolution_x, r.resolution_y = W * k, H * k
 bpy.context.view_layer.update()
 deps = bpy.context.evaluated_depsgraph_get()
 xs, ys = [], []
@@ -206,9 +209,6 @@ r.image_settings.color_depth = '8'
 out = os.path.join(S["out_dir"], f"{name}_layer.png")
 r.filepath = out
 bpy.ops.render.render(write_still=True)
-for o in all_objs:
-    if o.type == 'MESH' and o.parent is None:
-        pass
 print("LAYER", out)
 for prod_root in [o for o in all_objs if o.parent is None]:
     c = world_to_camera_view(scene, cam, prod_root.matrix_world.translation)

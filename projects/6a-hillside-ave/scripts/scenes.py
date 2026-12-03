@@ -26,6 +26,7 @@ XB = M + "security/x2-exit-button/x2-exit-button.blend"
 BO = M + "security/bosch-blue-line-gen2/bosch-blue-line-gen2.blend"
 ZP = M + "lighting/zencontrol-dali2-pir-5m/zencontrol-dali2-pir-5m.blend"
 AP = M + "network-cameras/araknis-an-520-ap-i/araknis-an-520-ap-i.blend"
+OX = M + "lighting/optex-ap-360b/optex-ap-360b.blend"
 
 
 def fpx(w, hfov):
@@ -74,11 +75,12 @@ SCENES = {
                              products=[dict(blend=RD, pixel=(976 + 0.18 * 396, 1145 - 1.15 * 396))],
                              lights=[dict(name="Sun", type="SUN", loc=(-3, 0, 6), target=(0.5, 4, 1.2), energy=3.0, angle=2)],
                              world_color="#DCE4EE", world_strength=0.7),
-    # 07b Alarm keypad (1500 AFFL) and exit button (1100 AFFL, latch side) inside the front door
-    "07b-alarm": wall_scene("p8.jpg", (2048, 1360), ppm=447, floor_v=1187,
-                            products=[dict(blend=EX, pixel=(900, 1187 - 1.5 * 447)),
-                                      dict(blend=XB, pixel=(451 + 0.15 * 447, 1187 - 1.1 * 447))],
-                            lights=[dict(name="Key", loc=(3.5, 1.0, 2.6), target=(-0.5, 3.8, 1.3), energy=700, size=3)],
+    # 07b Alarm keypad (1500 AFFL) above the exit button (1100 AFFL) on the laundry cupboard; scale from the
+    # 900 mm laundry bench and floor-to-ceiling joinery (p11)
+    "07b-alarm": wall_scene("p11.jpg", (2688, 1520), ppm=510, floor_v=1396,
+                            products=[dict(blend=EX, pixel=(820, 1396 - 1.5 * 510)),
+                                      dict(blend=XB, pixel=(820, 1396 - 1.1 * 510))],
+                            lights=[dict(name="Window", loc=(4.0, 1.0, 1.8), target=(-0.5, 4.5, 1.3), energy=700, size=3)],
                             **INTERIOR_WORLD),
     # 03 In-ceiling speakers: formal living, stereo pair of E-80 round grilles
     "03-speakers": dict(plate="p3.jpg", size=(2688, 1520), hfov=75, cam_h=1.37, out_dir=LAYERS,
@@ -93,18 +95,25 @@ SCENES = {
                       lights=[dict(name="Ground bounce", loc=(0, 1.5, 0.0), target=(0.5, 2.5, 3.0), energy=1500, size=5),
                               dict(name="Garden", loc=(-6, 2, 1.0), target=(0.5, 2.5, 3.0), energy=1500, size=5)],
                       world_color="#E6E8EA", world_strength=0.8),
-    # 08 Sensors: study, Bosch Blue Line high beside the corner + zencontrol PIR in the ceiling
-    "08-sensors": dict(plate="p9.jpg", size=(2688, 1520), hfov=75.0, cam_h=1.7, pitch=16.8, yaw=38.0, out_dir=LAYERS,
-                       products=[dict(blend=BO, pos=(2.0 - 0.16, 2.393, 2.33)),
-                                 dict(blend=ZP, pos=(0.9, 1.45, 2.6))],
-                       catchers=[("y", 2.393, (0, 1.7), 8), ("z", 2.6, (0, 0), 10)],
-                       calib=dict(offset=(-0.5, 0, -0.1)),
-                       lights=[dict(name="Window", loc=(3.2, 0.5, 1.4), target=(1.6, 2.0, 2.4), energy=900, size=3)],
-                       **INTERIOR_WORLD),
-    # 09 Wi-Fi access point: master bedroom ceiling
-    "09-access-point": dict(plate="p10.jpg", size=(2688, 1520), hfov=75, cam_h=1.89, out_dir=LAYERS,
-                            products=[dict(blend=AP, pos=(-0.35, 3.0, 2.6))],
-                            catchers=[("z", 2.6, (0, 4), 12)],
-                            lights=[dict(name="Window", loc=(0, 7.5, 1.0), target=(0, 3, 2.6), energy=2000, size=5)],
-                            **INTERIOR_WORLD),
+    # 08a Bosch Blue Line: tucked into the study's wall/ceiling corner (corner at x 2.0, y 2.393; flat back
+    # across the corner, so its back edges touch both walls; top against the ceiling)
+    "08a-bosch": dict(plate="p9.jpg", size=(2688, 1520), hfov=75.0, cam_h=1.7, pitch=16.8, yaw=38.0, out_dir=LAYERS,
+                      products=[dict(blend=BO, pos=(2.0 - 0.0216, 2.393 - 0.0216, 2.6 - 0.0525 - 0.002), rot=(0, 0, -45))],
+                      catchers=[("y", 2.393, (0, 1.7), 8), ("x", 2.0, (1.0, 1.7), 8), ("z", 2.6, (0, 0), 10)],
+                      calib=dict(offset=(-0.5, 0.0216, -0.1), axis="y"),
+                      lights=[dict(name="Window", loc=(3.2, 0.5, 1.4), target=(1.6, 2.0, 2.4), energy=900, size=3)],
+                      **INTERIOR_WORLD),
+    # 08b Optex AP-360B: recessed in the middle of the master bedroom ceiling (p10)
+    "08b-optex": dict(plate="p10.jpg", size=(2688, 1520), hfov=75, cam_h=1.89, out_dir=LAYERS,
+                      products=[dict(blend=OX, pos=(0.0, 2.3, 2.6))],
+                      catchers=[("z", 2.6, (0, 4), 12)],
+                      calib=dict(offset=(0.35, 0, 0)),
+                      lights=[dict(name="Window", loc=(0, 7.5, 1.0), target=(0, 3, 2.6), energy=2000, size=5)],
+                      **INTERIOR_WORLD),
+    # 09 Wi-Fi access point: on the back panel of the study's open joinery cupboard (p12), upper compartment
+    "09-access-point": wall_scene("p12.jpg", (2688, 1520), ppm=455, floor_v=1320,
+                                  products=[dict(blend=AP, pixel=(1357, 540), rot=(-90, 0, 0))],
+                                  lights=[dict(name="Room", loc=(-2.5, 0.5, 2.2), target=(0.2, 4.5, 2.0), energy=500, size=3)],
+                                  calib=dict(offset=(0.3, 0, -0.25)),
+                                  world_color="#E9E1D4", world_strength=0.6),
 }

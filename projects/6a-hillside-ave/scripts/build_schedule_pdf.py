@@ -35,26 +35,29 @@ house = house.crop((house.width - cw, 0, house.width, house.height)).resize((240
 buf = io.BytesIO(); house.save(buf, "JPEG", quality=90)
 doc[0].replace_image(104, stream=buf.getvalue())
 
-SCENES = {  # page (1-based): [(scene, caption)]
-    3: [("01-keypad", "Keypad in its Snow White faceplate beside the entry hall door, ringed in gold and drawn to scale "
-                      "against the 2.4 m door.")],
+SCENES = {  # page (1-based): [(scene, caption)]; a list of pairs in one frame = side-by-side images
+    3: [("01-keypad", "Keypad in its Snow White faceplate beside the entry hall door, drawn to scale against the "
+                      "2.4 m door.")],
     4: [("02-touchscreen", "In-wall touchscreen in white as quoted, beside the pantry door at 1400 mm, drawn to scale "
                            "against the 2.4 m door.")],
     5: [("03-speakers", "A stereo pair of Phantom E-80 round grilles in white as quoted, in the formal living ceiling. "
                         "Sizes approximate.")],
     6: [("04-outdoor", "Triad OD26 pair in white as quoted, high on the terrace wall under the soffit. Sizes approximate.")],
-    7: [("05-camera", "820 fixed-lens turret camera in white as quoted, under a terrace soffit, ringed in gold. "
-                      "Size approximate.")],
-    8: [("06-doorbell", "Video doorbell in black as quoted, beside the front door at 1450 mm, ringed in gold and drawn "
-                        "to scale against the 2.4 m door.")],
-    9: [("07a-reader", "Keypad reader in black as quoted, on the gate pier at 1150 mm, ringed in gold and drawn to "
-                       "scale against the 2.1 m gate."),
-        ("07b-alarm", "Alarm keypad at 1500 mm and exit button at 1100 mm inside the front door, ringed in gold and "
-                      "drawn to scale against the 2.4 m door.")],
-    10: [("08-sensors", "Security motion sensor high beside the room corner and lighting sensor in the ceiling, both "
-                        "white as quoted and ringed in gold. Sizes approximate.")],
-    11: [("09-access-point", "Access point in white as quoted, on the master bedroom ceiling. Size approximate.")],
+    7: [("05-camera", "820 fixed-lens turret camera in white as quoted, under a terrace soffit. Size approximate.")],
+    8: [("06-doorbell", "Video doorbell in black as quoted, beside the front door at 1450 mm, drawn to scale against "
+                        "the 2.4 m door.")],
+    9: [("07a-reader", "Keypad reader in black as quoted, on the gate pier at 1150 mm, drawn to scale against the "
+                       "2.1 m gate."),
+        ("07b-alarm", "Alarm keypad at 1500 mm above the exit button at 1100 mm, on the laundry cupboard. Drawn to "
+                      "scale against the 900 mm bench.")],
+    10: [[("08a-bosch", "Security sensor, wall: Bosch Blue Line Gen2 in white, tucked into the corner where the "
+                        "study walls meet the ceiling. Size approximate."),
+          ("08b-optex", "Security sensor, ceiling: Optex AP-360B in white, recessed in the middle of the master "
+                        "bedroom ceiling. Size approximate.")]],
+    11: [("09-access-point", "Access point in white as quoted, on the back panel of the study cupboard. "
+                             "Size approximate.")],
 }
+GAP = 14.0  # pt between side-by-side images
 NOTE = ("Product pictures are the manufacturers' own and are not to scale: the sizes at left govern. Room scenes are "
         "computer generated: each room is drawn after the architect's render of the house and the fittings in it are "
         "our 3D models of the products. Positions are illustrative and, unless a caption says a fitting is drawn to "
@@ -84,11 +87,20 @@ for pno, scenes in SCENES.items():
         page.add_redact_annot(fitz.Rect(c["bbox"]))
     page.add_redact_annot(note_rect)
     page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE)
-    for (scene, caption), fr, c in zip(scenes, frames, caps):
-        page.insert_image(fr, filename=os.path.join(P, "scenes", f"{scene}.jpg"), keep_proportion=False)
+    for entry, fr, c in zip(scenes, frames, caps):
         cb = fitz.Rect(c["bbox"])
-        write(page, fitz.Rect(fr.x0, cb.y0 - 0.6, fr.x1, cb.y0 + 26), caption, 8.4, INK)
-        missing |= {ch for ch in caption if not FONT.has_glyph(ord(ch))}
+        if isinstance(entry, list):   # split the frame into side-by-side images, each with its own caption
+            page.draw_rect(fr, color=None, fill=(1, 1, 1))
+            n = len(entry)
+            w = (fr.width - GAP * (n - 1)) / n
+            parts = [(e, fitz.Rect(fr.x0 + i * (w + GAP), fr.y0, fr.x0 + i * (w + GAP) + w, fr.y1))
+                     for i, e in enumerate(entry)]
+        else:
+            parts = [(entry, fr)]
+        for (scene, caption), r in parts:
+            page.insert_image(r, filename=os.path.join(P, "scenes", f"{scene}.jpg"), keep_proportion=False)
+            write(page, fitz.Rect(r.x0, cb.y0 - 0.6, r.x1, cb.y0 + 26), caption, 8.4, INK)
+            missing |= {ch for ch in caption if not FONT.has_glyph(ord(ch))}
     if note_rect.width > 400:   # full-width footnote under the product pictures
         nr = fitz.Rect(note_rect.x0, note_rect.y0 - 0.5, frames[0].x1, note_rect.y0 + 24)
     else:                       # narrow column (page 9)
