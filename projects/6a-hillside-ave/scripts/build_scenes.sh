@@ -15,4 +15,4 @@ python3 composite.py 07a-reader     --plate p7.jpg  --crop 960,700,900    --aspe
 python3 composite.py 07b-alarm      --plate p11.jpg --crop 1080,800,1500   --aspect $H9
 python3 composite.py 08a-bosch      --plate p9.jpg  --crop 1360,860,600   --aspect $S10 --width 1500
 python3 composite.py 08b-optex      --plate p10.jpg --crop 1344,760,1272  --aspect $S10 --width 1500
-python3 composite.py 09-access-point --plate p12.jpg --crop 1357,640,1300 --aspect $F
+python3 composite.py 09-access-point --plate p12.jpg --crop 1357,470,1300 --aspect $F

@@ -110,10 +110,14 @@ SCENES = {
                       calib=dict(offset=(0.35, 0, 0)),
                       lights=[dict(name="Window", loc=(0, 7.5, 1.0), target=(0, 3, 2.6), energy=2000, size=5)],
                       **INTERIOR_WORLD),
-    # 09 Wi-Fi access point: on the back panel of the study's open joinery cupboard (p12), upper compartment
-    "09-access-point": wall_scene("p12.jpg", (2688, 1520), ppm=455, floor_v=1320,
-                                  products=[dict(blend=AP, pixel=(1357, 540), rot=(-90, 0, 0))],
-                                  lights=[dict(name="Room", loc=(-2.5, 0.5, 2.2), target=(0.2, 4.5, 2.0), energy=500, size=3)],
-                                  calib=dict(offset=(0.3, 0, -0.25)),
-                                  world_color="#E9E1D4", world_strength=0.6),
+    # 09 Wi-Fi access point: ceiling mounted (always), on the underside of the top of the study's open joinery
+    # cupboard (p12), centred in the upper compartment. Geometry from the plate (hfov 65, f = 2110 px): back
+    # panel at y 4.64 (ppm 455, its floor line at v 1320 gives cam_h 1.23), front edge at y 4.14; the underside
+    # of the cupboard top is 525 px above the horizon at the back panel, so z = 1.23 + 1.16 = 2.39.
+    "09-access-point": dict(plate="p12.jpg", size=(2688, 1520), hfov=65, cam_h=1.23, out_dir=LAYERS,
+                            products=[dict(blend=AP, pos=(0.03, 4.39, 2.39))],
+                            catchers=[("z", 2.39, (0.03, 4.39), 0.9), ("y", 4.64, (0.03, 1.9), 1.1)],
+                            calib=dict(offset=(0.3, 0.25, -0.5), axis="y"),
+                            lights=[dict(name="Room", loc=(-2.5, 0.5, 1.0), target=(0.0, 4.4, 2.3), energy=500, size=3)],
+                            world_color="#E9E1D4", world_strength=0.6),
 }

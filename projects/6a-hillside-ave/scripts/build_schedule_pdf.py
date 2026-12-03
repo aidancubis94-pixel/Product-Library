@@ -35,6 +35,44 @@ house = house.crop((house.width - cw, 0, house.width, house.height)).resize((240
 buf = io.BytesIO(); house.save(buf, "JPEG", quality=90)
 doc[0].replace_image(104, stream=buf.getvalue())
 
+# ---- touchscreen product photos (page 4): the manufacturer renders are on black; key the black out and set
+# them on the warm grey the keypad cards use (page 3), so the selection pages match.
+import numpy as np
+from PIL import ImageDraw
+from scipy import ndimage
+from scipy.spatial import ConvexHull
+
+CARD_GREY = (0x96, 0x90, 0x89)
+pg = doc[3]
+greys = [dr["rect"] for dr in doc[2].get_drawings() if dr.get("fill") and dr["rect"].y0 > 500
+         and abs(dr["fill"][0] - CARD_GREY[0] / 255) < 0.01]
+assert greys, "keypad card grey not found"
+cards = [dr["rect"] for dr in pg.get_drawings() if dr.get("fill") == (0.0, 0.0, 0.0) and dr["rect"].y0 > 500]
+photos = [(im[0], pg.get_image_rects(im[0])[0]) for im in pg.get_images(full=True)
+          if pg.get_image_rects(im[0]) and pg.get_image_rects(im[0])[0].y0 > 500]
+assert len(cards) == 2 and len(photos) == 2, (cards, photos)
+for c in cards:
+    pg.draw_rect(c + (-0.8, -0.8, 0.8, 0.8), color=None, fill=[v / 255 for v in CARD_GREY], overlay=True)
+for xref, rect in photos:
+    a = np.asarray(Image.open(io.BytesIO(doc.extract_image(xref)["image"])).convert("RGB")).astype(float)
+    v = a.max(2)
+    # the product is a convex panel: its silhouette is the convex hull of the non-black pixels. Outside it is
+    # background; a 3 px band at the hull edge takes its alpha from brightness, for a soft edge.
+    ys, xs = np.nonzero(v > 24)
+    pts = np.column_stack([xs, ys])
+    hull = pts[ConvexHull(pts).vertices]
+    m = Image.new("L", (a.shape[1], a.shape[0]), 0)
+    ImageDraw.Draw(m).polygon([tuple(p) for p in hull], fill=255)
+    inside = np.asarray(m) > 0
+    rim = inside & ~ndimage.binary_erosion(inside, iterations=3)
+    alpha = np.where(inside, 1.0, 0.0)
+    alpha = np.where(rim, np.clip(v / 40.0, 0, 1), alpha)
+    alpha = np.where(~inside, np.clip(v / 40.0, 0, 1), alpha)[..., None]
+    out = a + (1 - alpha) * np.array(CARD_GREY, float)
+    buf = io.BytesIO()
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(buf, "JPEG", quality=92)
+    pg.insert_image(rect, stream=buf.getvalue(), overlay=True)
+
 SCENES = {  # page (1-based): [(scene, caption)]; a list of pairs in one frame = side-by-side images
     3: [("01-keypad", "Keypad in its Snow White faceplate beside the entry hall door, drawn to scale against the "
                       "2.4 m door.")],
@@ -54,7 +92,7 @@ SCENES = {  # page (1-based): [(scene, caption)]; a list of pairs in one frame =
                         "study walls meet the ceiling. Size approximate."),
           ("08b-optex", "Security sensor, ceiling: Optex AP-360B in white, recessed in the middle of the master "
                         "bedroom ceiling. Size approximate.")]],
-    11: [("09-access-point", "Access point in white as quoted, on the back panel of the study cupboard. "
+    11: [("09-access-point", "Access point in white as quoted, ceiling mounted inside the study cupboard, on the underside of its top. "
                              "Size approximate.")],
 }
 GAP = 14.0  # pt between side-by-side images

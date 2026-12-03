@@ -36,7 +36,7 @@ Room scenes and cover image for the *FF&E Schedule: Automation and Security Fitt
 | 8 | Front entry pier | Control4 Chime, black | to scale (2.4 m door) |
 | 9 | Street gate pier / laundry cupboard | Inner Range SIFER; EliteX (1500) above X2 exit button (1100) | to scale (2.1 m gate, 900 mm bench) |
 | 10 | Study wall/ceiling corner; master bedroom ceiling (two images) | Bosch Blue Line Gen2; Optex AP-360B | approximate |
-| 11 | Study cupboard, back panel | Araknis AN-520-AP-I | approximate |
+| 11 | Study cupboard, ceiling mounted on the underside of the cupboard top | Araknis AN-520-AP-I | approximate |
 
 Plates: p1 entry hall, p2 kitchen, p3 living ceiling, p4 terrace, p5 soffit, p6 front entry, p7 gate,
 p9 study corner, p10 master bedroom, p11 laundry, p12 study cupboard.
@@ -58,3 +58,6 @@ python3 build_schedule_pdf.py ../source/6A-Hillside-Ave_FFE-Schedule_Automation-
 * The rooms are AI-generated after the exterior render; they are not the architect's interiors (none were supplied).
 * The Episode garden satellite (SP-06) is not in the terrace scene and is not yet modelled.
 * `source/` also holds the RCPs (A253, A255) and site plan used for ceiling heights and mounting heights.
+* Access points are always shown ceiling mounted, including inside joinery.
+* The touchscreen product photos (page 4) are keyed off their black background onto the same warm grey
+  (#969089) as the keypad cards, by `build_schedule_pdf.py`.
