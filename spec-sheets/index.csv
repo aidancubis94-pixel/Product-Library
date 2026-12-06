@@ -28,8 +28,8 @@ Security & access,Screamer,CSD-1008 flush 12 V,"Ceiling, flush",found,security/c
 Security & access,Siren & strobe,X2 Combo Siren & Strobe X2-SIREN-001,Outdoor,found,security/x2-combo-siren-strobe_X2-SIREN-001_datasheet.pdf,
 Security & access,Door reed,Recessed steel door reed 19 mm CSD-2002,"White, flush",found,security/csd-2002-recessed-steel-door-reed-19mm_datasheet.pdf,
 Security & access,Roller door reed,CSD-2000,Floor,found,security/csd-2000-roller-door-reed_datasheet.pdf,
-Network & cameras,WAP,Ubiquiti U7-Pro,Ceiling,found,network-cameras/ubiquiti-U7-Pro_datasheet.pdf,
-Network & cameras,WAP,Araknis AN-520-AP-I,Ceiling,found,network-cameras/araknis-AN-520-AP-I_datasheet.pdf,
-Network & cameras,WAP,Araknis AN-530-AP-I,Ceiling,found,network-cameras/araknis-AN-530-AP-I_datasheet.pdf,International data sheet v4; supplied by user
+Network & cameras,WAP,Ubiquiti U7-Pro,"Ceiling (always, including inside joinery)",found,network-cameras/ubiquiti-U7-Pro_datasheet.pdf,
+Network & cameras,WAP,Araknis AN-520-AP-I,"Ceiling (always, including inside joinery)",found,network-cameras/araknis-AN-520-AP-I_datasheet.pdf,
+Network & cameras,WAP,Araknis AN-530-AP-I,"Ceiling (always, including inside joinery)",found,network-cameras/araknis-AN-530-AP-I_datasheet.pdf,International data sheet v4; supplied by user
 Network & cameras,Camera,Luma 520 5MP turret LUM-520-IP-TFB/W,"White, outdoor",found,network-cameras/luma-520-turret-LUM-520-IP-TF_cutsheet.pdf,
 Network & cameras,Camera,Luma 820 8MP turret LUM-820-IP-TFB/W,"White, outdoor",found,network-cameras/luma-820-turret-LUM-820-IP-TF_cutsheet.pdf,
