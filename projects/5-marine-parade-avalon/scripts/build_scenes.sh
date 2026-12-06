@@ -8,7 +8,7 @@ F=1.7065; S=1.4998
 python3 composite.py 01-keypad       --plate m1.jpg  --crop 1000,900,1100  --aspect $F
 python3 composite.py 02-touchscreen  --plate m2.jpg  --crop 1250,780,1100  --aspect $F
 python3 composite.py 03-speakers     --plate m3.jpg  --crop 1344,560,2400  --aspect $F
-python3 composite.py 04-outdoor      --plate m4.jpg  --crop 1344,600,2600  --aspect $F
+python3 composite.py 04-outdoor      --plate m4.jpg  --crop 1344,760,2590  --aspect $F
 python3 composite.py 05-camera       --plate m5.jpg  --crop 1600,800,1100  --aspect $F
 python3 composite.py 06-intercom     --plate m6.jpg  --crop 1200,800,1300  --aspect $F
 python3 composite.py 07a-reader      --plate m7.jpg  --crop 1250,760,1100  --aspect $S

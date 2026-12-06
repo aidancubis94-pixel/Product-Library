@@ -111,6 +111,8 @@ SCENES = {
     "09-access-point": dict(plate="m10.jpg", size=SIZE, hfov=75, cam_h=1.58, out_dir=LAYERS,
                             products=[dict(blend=AP, pos=(0.2, 3.0, 2.45))],
                             catchers=[("z", 2.45, (0.2, 3.0), 6)],
-                            lights=[dict(name="Window", loc=(0, 9, 1.2), target=(0, 3, 2.45), energy=1500, size=3)],
+                            lights=[dict(name="Window", loc=(0, 9, 1.2), target=(0, 3, 2.45), energy=1500, size=3),
+                                    dict(name="Floor bounce", loc=(0, 2.0, 0.1), target=(0.2, 3.0, 2.45), energy=600, size=4)],
+                            exposure_bias=-1.0,
                             **INTERIOR),
 }
