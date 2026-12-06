@@ -16,7 +16,8 @@ Products on hold for missing information are listed in [`OPEN-ITEMS.md`](OPEN-IT
 | `renders/<product>_<variant>_three-quarter.png` | Three-quarter product render, 1600 × 1600 (only where rendered) |
 
 New products are built as models only (`--no-render`). Renders are produced when a project
-document or website element needs them: run the product's script without `--no-render`.
+document or website element needs them: run the product's script without `--no-render` (or with `--render`).
+For a quick document picture set `PRODUCT_RENDER_VIEWS=front` (or `three-quarter`) and `PRODUCT_RENDER_RES=1000`.
 
 ## Conventions for placing models in scenes
 
@@ -99,7 +100,6 @@ python build_optex_ap360b.py
 python build_unifi_u6_pro.py
 python build_inner_range_inception_7in.py --finish white   # white | black
 python build_control4_ds3_2module_flush.py
-python render_views.py ../<category>/<product>/<file>.blend front   # one quick view (1000 px) of a built model, for documents
 ```
 
 The newer scripts build the model only by default; add `--render` for studio renders. The older keypad and

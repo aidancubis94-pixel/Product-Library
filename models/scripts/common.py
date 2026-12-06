@@ -548,8 +548,12 @@ def finish(slug, category, vis, hid, objs, hidden, root_name, mount='wall', vari
         else:
             fc = camera("Cam front", (0, 0, -0.62 * s), (0, 0, 0), lens=135)
             tc = camera("Cam three-quarter", (-0.30 * s, -0.40 * s, -0.36 * s), (0, 0, -0.004), lens=135)
-        render(os.path.join(out, "renders", f"{name}_front.png"), fc, samples=samples)
-        render(os.path.join(out, "renders", f"{name}_three-quarter.png"), tc, samples=samples)
+        # PRODUCT_RENDER_VIEWS=front|three-quarter (default both), PRODUCT_RENDER_RES (default 1600)
+        views = os.environ.get("PRODUCT_RENDER_VIEWS", "front,three-quarter").split(",")
+        res = int(os.environ.get("PRODUCT_RENDER_RES", 1600))
+        for view, cam_obj in (("front", fc), ("three-quarter", tc)):
+            if view in views:
+                render(os.path.join(out, "renders", f"{name}_{view}.png"), cam_obj, res=res, samples=samples)
     export(os.path.join(out, f"{name}.blend"), os.path.join(out, f"{name}.glb"), [vis, hid])
     print("SAVED", name)
     return root
