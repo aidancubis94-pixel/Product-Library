@@ -61,6 +61,9 @@ Snow White buttons, Chrome faceplate.
 | Security | Inner Range EliteX (IR-995400) | as supplied | Built (models only) |
 | Security | X2 dome exit button (X2-EXIT-011) | stainless | Built (models only; size from the schedule, no sheet) |
 | Security | Bosch Blue Line Gen2 PIR | white | Built (models only) |
+| Security | Inner Range Inception 7" touchscreen (IR-ITS-7) | white; black available | Built (models only; screen shown off) |
+| Network & cameras | Ubiquiti UniFi U6 Pro | white | Built (models only) |
+| Touchscreens | Control4 DS3 2-module flush door station with keypad (C4-DS3VK-2KPFM) | BL | Built (models only; frame size from the DS2 sheet, open item 2) |
 
 Only single-gang keypads are modelled.
 
@@ -93,6 +96,9 @@ python build_inner_range_elitex.py
 python build_x2_exit_button.py
 python build_bosch_blue_line_gen2.py
 python build_optex_ap360b.py
+python build_unifi_u6_pro.py
+python build_inner_range_inception_7in.py --finish white   # white | black
+python build_control4_ds3_2module_flush.py
 ```
 
 The newer scripts build the model only by default; add `--render` for studio renders. The older keypad and

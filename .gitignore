@@ -4,3 +4,8 @@ __pycache__/
 # 6A Hillside: regenerable intermediates (2x product layers, Higgsfield plate upscales)
 projects/6a-hillside-ave/layers/
 projects/6a-hillside-ave/plates/up/
+
+# 5-7 Marine Parade: regenerable intermediates
+projects/5-marine-parade-avalon/layers/
+projects/5-marine-parade-avalon/plates/up/
+projects/5-marine-parade-avalon/source/
