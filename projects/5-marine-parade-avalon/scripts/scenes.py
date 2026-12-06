@@ -67,7 +67,7 @@ SCENES = {
                         products=[dict(blend=E80, pos=(x, y, 2.7)) for y in (3.4, 5.6) for x in (-1.6, 1.6)],
                         catchers=[("z", 2.7, (0, 4.5), 14)],
                         lights=[dict(name="Window", loc=(0, 7.0, 1.4), target=(0, 4, 2.7), energy=2500, size=6)],
-                        exposure_bias=-1.2,
+                        calib=dict(axis="z"),
                         **INTERIOR),
     # 04 Outdoor speakers: covered terrace, pair high on the sandstone wall either side of the 2.4 m slider
     # (394-1164 px), centres 2.2 m above the deck, below the 2.5 m soffit
@@ -113,6 +113,6 @@ SCENES = {
                             catchers=[("z", 2.45, (0.2, 3.0), 6)],
                             lights=[dict(name="Window", loc=(0, 9, 1.2), target=(0, 3, 2.45), energy=1500, size=3),
                                     dict(name="Floor bounce", loc=(0, 2.0, 0.1), target=(0.2, 3.0, 2.45), energy=600, size=4)],
-                            exposure_bias=-1.0,
+                            calib=dict(axis="z", offset=(0.4, 0, 0)),
                             **INTERIOR),
 }

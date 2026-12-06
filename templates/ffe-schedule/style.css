@@ -81,6 +81,8 @@ ul.dash li::before { content: ""; position: absolute; left: 0; top: 0.72em; widt
 .card .pic.grey { background: var(--card-grey); border: none; }
 .card .pic.dark { background: #000; border: none; }
 .card .pic.light { background: var(--frame); border: none; }
+.card .pic.render { background: #e4e3e0; border: none; }   /* studio renders from models/: the image fills the card */
+.card .pic.render img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
 .card .pic img { position: absolute; left: 7%; top: 8%; width: 86%; height: 84%; object-fit: contain; }
 .card .pic.grey .tofollow, .card .pic.dark .tofollow { color: #d3cec6; }
 .card .pic .tofollow { font-size: 6.6pt; letter-spacing: 0.3em; padding: 0 10pt; line-height: 1.6; margin-top: -10pt; }
@@ -94,6 +96,7 @@ ul.dash li::before { content: ""; position: absolute; left: 0; top: 0.72em; widt
 /* stacked layout: two scenes in a column, product pictures in a narrow column to the right */
 .cards.col { flex-direction: column; gap: 13pt; }
 .cards.col .pic { height: 96pt; }
+.cards.col .pic.render { height: 150pt; }
 
 /* ---- schedule table ---- */
 table.sched { position: absolute; left: 362.8pt; top: 82.2pt; width: 776.7pt; border-collapse: collapse; }

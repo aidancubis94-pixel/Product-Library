@@ -12,7 +12,7 @@ project:
 selections:
 - title: Lighting keypads
   category: keypads
-  card_bg: grey
+  card_bg: render
   looking_at: The wall keypads that replace banks of light switches. Each is a column of engraved buttons set in
     its own faceplate, for lighting scenes, blinds and audio. They sit at the room entries, so they are the most
     visible fitting in this schedule.
@@ -33,7 +33,6 @@ selections:
     - One per room; two in Living & Dining and in the Master Bedroom.
   alternatives: []
   to_confirm:
-  - Specify alternate finishes in any rooms.
   - Button layout and engraving for each keypad.
   pictures:
   - image: ../../../models/lighting/control4-contemporary-wired-keypad/renders/control4-contemporary-wired-keypad_1-1-1-1-1-1_SW-SW_front.png
@@ -78,6 +77,7 @@ selections:
   - image: ../scenes/02-touchscreen.jpg
     caption: 'Kitchen: T5 8 inch touchscreen in white beside the pantry, 1400 above the floor. Drawn to scale from
       the 2.4 m opening.'
+  card_bg: render
 - title: In-ceiling speakers
   category: ceiling-speakers
   looking_at: Flush speakers in the ceilings of the audio zones. Only the grille shows, set flat into the ceiling.
@@ -112,6 +112,7 @@ selections:
   scenes:
   - image: ../scenes/03-speakers.jpg
     caption: 'Living room: four Phantom E-80 round grilles for the 4.0 surround, in a lined ceiling. Size approximate.'
+  card_bg: render
 - title: Outdoor speakers
   category: outdoor-speakers
   looking_at: Weather-rated speakers for the terrace and Deck 1, a pair at each. They sit on brackets on the wall
@@ -144,6 +145,7 @@ selections:
   scenes:
   - image: ../scenes/04-outdoor.jpg
     caption: 'Terrace: a pair of Triad OD26 in white on the sandstone wall under the soffit. Size approximate.'
+  card_bg: render
 - title: Cameras
   category: cameras
   looking_at: Small cameras under soffits and on external walls. Every camera has concealed cable entry.
@@ -175,6 +177,7 @@ selections:
   scenes:
   - image: ../scenes/05-camera.jpg
     caption: 'Eave soffit: Luma 820 turret in white, close to the wall. Size approximate.'
+  card_bg: render
 - title: Gate intercom
   category: doorbells
   looking_at: 'The intercom at the front gate: a two-module door station set flush into the pier, with a camera,
@@ -209,6 +212,7 @@ selections:
   - image: ../scenes/06-intercom.jpg
     caption: 'Front gate: DS3 two-module door station in black, flush in the sandstone pier, centre 1450 above the
       path. Drawn to scale from the 2.1 m gate.'
+  card_bg: render
 - title: Access readers and alarm keypads
   category: access
   looking_at: Keypads and exit buttons for access control and the alarm. Readers sit outside each controlled door
@@ -262,6 +266,7 @@ selections:
     caption: 'Entry hall: Inception touchscreen (1500) beside the front door, above the exit button (1100). Drawn
       to scale from the 2.4 m door.'
   layout: stacked
+  card_bg: render
 - title: Sensors
   category: sensors
   looking_at: Security motion sensors, set high on the wall or across a room corner.
@@ -293,6 +298,7 @@ selections:
   - image: ../scenes/08-sensor.jpg
     caption: 'Master bedroom: Bosch Blue Line in white, high on the wall beside the door. Drawn to scale from the
       2.4 m door.'
+  card_bg: render
 - title: Wi-Fi access points
   category: access-points
   looking_at: Ceiling access points that carry the Wi-Fi. Access points are always ceiling mounted, including inside
@@ -326,6 +332,7 @@ selections:
   scenes:
   - image: ../scenes/09-access-point.jpg
     caption: 'Upper floor hallway: UniFi U6 Pro in white, ceiling mounted. Size approximate.'
+  card_bg: render
 - title: Sirens and switches
   category: sirens
   page: false

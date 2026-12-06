@@ -45,7 +45,7 @@ python3 build_ffe_schedule.py schedule.yaml schedule.pdf
 * **Two scenes:** list two under `scenes:`; they sit side by side, or one above the other with
   `layout: stacked` (product pictures then go in a column on the right).
 * **Card background:** `card_bg: grey` (the keypad pages; colours read best on it), `white` (default), `light`,
-  `dark`.
+  `dark`, `render` (a studio render from `models/`, which fills the card edge to edge).
 * **Text:** anything still [in brackets] prints highlighted, so an unfinished field can't go out unnoticed.
 
 ## Files
