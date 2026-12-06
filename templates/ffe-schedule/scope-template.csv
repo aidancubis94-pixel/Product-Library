@@ -1,0 +1,3 @@
+code,category,item,product,model,finish,alternatives,qty,where,size,picture,alt_picture
+# One line per visible fitting. Lines starting with # are ignored. Example:,,,,,,,,,,,
+# KP-01,keypads,Lighting keypad,Control4 Contemporary wired keypad,C4-KCB-C-SW,"Snow White, satin",Midnight Black; Aluminum,60,As placed on the automation plans.,,,,

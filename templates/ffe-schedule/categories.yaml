@@ -1,0 +1,144 @@
+# Category library for the FF&E schedule.
+#
+# One entry per kind of visible fitting. scope_to_schedule.py uses it to turn scope lines into selection pages:
+#   prefix      code prefix in the scope (KP-01, TS-01 ...); a line's category is found from its prefix when the
+#               scope does not name one
+#   title       selection page title
+#   item        default "Item" wording in the schedule table
+#   looking_at  "What you are looking at": what the fitting is and where it sits, with no product details
+#   to_confirm  standard decisions for the client or architect
+#   alt_none    what to say when the scope gives no alternative finish
+#   page        false = listed in the schedule table only, no selection page (small or hidden fittings)
+#   card_bg     background of the product pictures: white (default) | grey (keypad colours read best on it) | light
+#
+# Wording follows the 6A Hillside Ave schedule (Q7091 Rev A), with the product specifics taken out.
+
+keypads:
+  prefix: KP
+  title: Lighting keypads
+  item: Lighting keypad
+  card_bg: grey
+  looking_at: >-
+    The wall keypads that replace banks of light switches. Each is a column of engraved buttons set in its
+    own faceplate, for lighting scenes, blinds and audio. They sit at the room entries, so they are the most
+    visible fitting in this schedule.
+  to_confirm:
+    - Specify alternate finishes in any rooms.
+    - Button layout and engraving for each keypad.
+
+touchscreens:
+  prefix: TS
+  title: Touchscreens
+  item: In-wall touchscreen
+  looking_at: >-
+    In-wall touchscreens for lighting, blinds, audio, climate, security and the video doorbells. The screen
+    sits almost flush with the wall.
+  to_confirm:
+    - Finish of the screen surround.
+    - Position and height of each screen.
+    - Whether a screen shares a wall with a keypad, and how the two align.
+    - Whether flush mounting options are required.
+
+ceiling-speakers:
+  prefix: SP
+  title: In-ceiling speakers
+  item: In-ceiling speaker
+  looking_at: >-
+    Flush speakers in the ceilings of the audio zones. Only the grille shows, set flat into the ceiling.
+  to_confirm:
+    - Round or square grille.
+    - Set-out against the reflected ceiling plans and the downlights.
+
+outdoor-speakers:
+  prefix: SP
+  title: Outdoor speakers
+  item: Outdoor speaker
+  looking_at: >-
+    Weather-rated speakers for the terraces and the garden. Terrace speakers sit on brackets and can be
+    aimed; garden speakers are set among the planting.
+  to_confirm:
+    - Finish at each terrace.
+    - Fixing for the terrace speakers, wall or soffit.
+    - Garden speaker positions against the landscape plan.
+
+tv-audio:
+  prefix: SP
+  title: TV audio
+  item: Soundbar or subwoofer
+  page: false
+  looking_at: >-
+    Soundbars and subwoofers at the televisions, on the wall below the screen or freestanding.
+  to_confirm:
+    - Finish to suit the joinery.
+    - Wall or joinery mounting at each television.
+
+cameras:
+  prefix: CM
+  title: Cameras
+  item: Camera
+  looking_at: >-
+    Small cameras under soffits and on external walls. Every camera has concealed cable entry.
+  to_confirm:
+    - Finish by soffit and wall colour.
+    - Soffit or wall mounting at each position.
+
+doorbells:
+  prefix: DS
+  title: Video doorbells
+  item: Video doorbell
+  looking_at: >-
+    Video doorbells at the entries: a slim unit with a camera above a call button, fixed to the face of the
+    wall over a box set into the wall.
+  to_confirm:
+    - Finish at each entry.
+    - Position and height at each entry.
+    - Wall finish behind each doorbell. The back box is set into the wall before the finish goes on.
+
+access:
+  prefix: AC
+  title: Access readers and alarm keypads
+  item: Keypad reader
+  looking_at: >-
+    Keypads and exit buttons for access control and the alarm. Readers sit outside each controlled door and
+    gate and take a fob or a PIN. The alarm keypad sits inside and arms or disarms the house. Exit buttons sit
+    inside controlled doors and release them.
+  to_confirm:
+    - Reader position and height at each door and gate.
+    - Whether the alarm keypads sit inside joinery or on the wall.
+    - Wall finish behind each reader.
+
+sensors:
+  prefix: SN
+  title: Sensors
+  item: Sensor
+  looking_at: >-
+    Small devices on the ceilings and walls. Lighting occupancy sensors turn lights on and off. Security
+    motion sensors sit high in room corners or flush in the ceiling.
+  to_confirm:
+    - Ceiling sensor positions against the reflected ceiling plans.
+    - Corners for the wall-mounted security sensors in each room.
+
+access-points:
+  prefix: AP
+  title: Wi-Fi access points
+  item: Wi-Fi access point, ceiling
+  looking_at: >-
+    Ceiling access points that carry the Wi-Fi. Access points are always ceiling mounted, including inside
+    joinery.
+  to_confirm:
+    - Ceiling positions against the reflected ceiling plans.
+    - Surface or flush mounting.
+    - Whether the access points are to be hidden in joinery, behind access panels or behind air-conditioning
+      grilles.
+
+sirens:
+  prefix: SR
+  title: Sirens and switches
+  item: Siren
+  page: false
+
+reed-switches:
+  prefix: RS
+  title: Door and window contacts
+  item: Door and window contact
+  page: false

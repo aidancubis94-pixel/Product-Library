@@ -1,0 +1,486 @@
+# FF&E schedule data, written by scope_to_schedule.py from generic-scope.csv. Edit freely, then:
+#   python3 build_ffe_schedule.py <this file> [out.pdf]
+project:
+  project: '[Project address]'
+  quote_ref: null
+  revision: '[Rev]'
+  date: '[Date]'
+  prepared_for: Architect review
+  cover_image: null
+selections:
+- title: Lighting keypads
+  category: keypads
+  card_bg: grey
+  looking_at: The wall keypads that replace banks of light switches. Each is a column of engraved buttons set in
+    its own faceplate, for lighting scenes, blinds and audio. They sit at the room entries, so they are the most
+    visible fitting in this schedule.
+  items:
+  - code: KP-01
+    item: Lighting keypad
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - '[Where].'
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Specify alternate finishes in any rooms.
+  - Button layout and engraving for each keypad.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Touchscreens
+  category: touchscreens
+  looking_at: In-wall touchscreens for lighting, blinds, audio, climate, security and the video doorbells. The screen
+    sits almost flush with the wall.
+  items:
+  - code: TS-01
+    item: In-wall touchscreen
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Size
+    - '[Size on the wall]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - '[Where].'
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Finish of the screen surround.
+  - Position and height of each screen.
+  - Whether a screen shares a wall with a keypad, and how the two align.
+  - Whether flush mounting options are required.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: In-ceiling speakers
+  category: ceiling-speakers
+  looking_at: Flush speakers in the ceilings of the audio zones. Only the grille shows, set flat into the ceiling.
+  items:
+  - code: SP-01
+    item: In-ceiling speaker
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  - code: SP-02
+    item: In-ceiling speaker, weather resistant
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - In-ceiling speaker
+    - '[Manufacturer and product] ([Model]). [Grille and cut-out size]. [Qty]: [Rooms].'
+  - - In-ceiling speaker, weather resistant
+    - '[Manufacturer and product] ([Model]). [Qty]: [Rooms].'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  alternatives:
+  - 'In-ceiling speaker: [Alternative finishes].'
+  - 'In-ceiling speaker, weather resistant: [Alternative finishes].'
+  to_confirm:
+  - Round or square grille.
+  - Set-out against the reflected ceiling plans and the downlights.
+  pictures:
+  - image: null
+    tag: SP-01, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: SP-02, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: Alternative to SP-01
+    caption: '[Alternative finishes]'
+  - image: null
+    tag: Alternative to SP-02
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Outdoor speakers
+  category: outdoor-speakers
+  looking_at: Weather-rated speakers for the terraces and the garden. Terrace speakers sit on brackets and can be
+    aimed; garden speakers are set among the planting.
+  items:
+  - code: SP-03
+    item: Outdoor speakers, pair
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Size
+    - '[Size on its bracket]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - '[Where].'
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Finish at each terrace.
+  - Fixing for the terrace speakers, wall or soffit.
+  - Garden speaker positions against the landscape plan.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: TV audio
+  category: tv-audio
+  page: false
+  looking_at: Soundbars and subwoofers at the televisions, on the wall below the screen or freestanding.
+  items:
+  - code: SP-04
+    item: Soundbar
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - As placed on the automation plans.
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Finish to suit the joinery.
+  - Wall or joinery mounting at each television.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Cameras
+  category: cameras
+  looking_at: Small cameras under soffits and on external walls. Every camera has concealed cable entry.
+  items:
+  - code: CM-01
+    item: Camera
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Size
+    - '[Size]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - Positions are confirmed at set-out.
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Finish by soffit and wall colour.
+  - Soffit or wall mounting at each position.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Video doorbells
+  category: doorbells
+  looking_at: 'Video doorbells at the entries: a slim unit with a camera above a call button, fixed to the face
+    of the wall over a box set into the wall.'
+  items:
+  - code: DS-01
+    item: Video doorbell
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Size
+    - '[Size on the wall]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - '[Where].'
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Finish at each entry.
+  - Position and height at each entry.
+  - Wall finish behind each doorbell. The back box is set into the wall before the finish goes on.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Access readers and alarm keypads
+  category: access
+  looking_at: Keypads and exit buttons for access control and the alarm. Readers sit outside each controlled door
+    and gate and take a fob or a PIN. The alarm keypad sits inside and arms or disarms the house. Exit buttons sit
+    inside controlled doors and release them.
+  items:
+  - code: AC-01
+    item: Keypad reader
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  - code: AC-02
+    item: Alarm keypad
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  - code: AC-03
+    item: Exit button
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Keypad reader
+    - '[Manufacturer and product] ([Model]). [Qty]: [Where].'
+  - - Alarm keypad
+    - '[Manufacturer and product] ([Model]). [Qty]: [Where].'
+  - - Exit button
+    - '[Manufacturer and product] ([Model]). [Qty]: [Where].'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  alternatives:
+  - 'Keypad reader: [Alternative finishes].'
+  - 'Alarm keypad: [Alternative finishes].'
+  - 'Exit button: [Alternative finishes].'
+  to_confirm:
+  - Reader position and height at each door and gate.
+  - Whether the alarm keypads sit inside joinery or on the wall.
+  - Wall finish behind each reader.
+  pictures:
+  - image: null
+    tag: AC-01, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: AC-02, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: AC-03, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: Alternative to AC-01
+    caption: '[Alternative finishes]'
+  - image: null
+    tag: Alternative to AC-02
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Sensors
+  category: sensors
+  looking_at: Small devices on the ceilings and walls. Lighting occupancy sensors turn lights on and off. Security
+    motion sensors sit high in room corners or flush in the ceiling.
+  items:
+  - code: SN-01
+    item: Lighting occupancy sensor, recessed
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  - code: SN-02
+    item: Security motion sensor, wall
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Lighting occupancy sensor, recessed
+    - '[Manufacturer and product] ([Model]). [Qty].'
+  - - Security motion sensor, wall
+    - '[Manufacturer and product] ([Model]). [Qty].'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Where
+    - As placed on the automation plans.
+  alternatives:
+  - 'Lighting occupancy sensor, recessed: [Alternative finishes].'
+  - 'Security motion sensor, wall: [Alternative finishes].'
+  to_confirm:
+  - Ceiling sensor positions against the reflected ceiling plans.
+  - Corners for the wall-mounted security sensors in each room.
+  pictures:
+  - image: null
+    tag: SN-01, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: SN-02, as quoted
+    caption: '[Manufacturer and product] ([Model])'
+  - image: null
+    tag: Alternative to SN-01
+    caption: '[Alternative finishes]'
+  - image: null
+    tag: Alternative to SN-02
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Wi-Fi access points
+  category: access-points
+  looking_at: Ceiling access points that carry the Wi-Fi. Access points are always ceiling mounted, including inside
+    joinery.
+  items:
+  - code: AP-01
+    item: Wi-Fi access point, ceiling
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - '[Where].'
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm:
+  - Ceiling positions against the reflected ceiling plans.
+  - Surface or flush mounting.
+  - Whether the access points are to be hidden in joinery, behind access panels or behind air-conditioning grilles.
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Sirens and switches
+  category: sirens
+  page: false
+  items:
+  - code: SR-01
+    item: Internal sounder
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - As placed on the automation plans.
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm: []
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null
+- title: Door and window contacts
+  category: reed-switches
+  page: false
+  items:
+  - code: RS-01
+    item: Door and window contact
+    product: '[Manufacturer and product]'
+    finish: '[Finish as quoted]'
+    alternatives: '[Alternative finishes]'
+    qty: '[Qty]'
+  as_quoted:
+  - - Product
+    - '[Manufacturer and product] ([Model])'
+  - - Finish as quoted
+    - '[Finish as quoted]'
+  - - Quantity
+    - '[Qty]'
+  - - Where
+    - As placed on the automation plans.
+  alternatives:
+  - '[Alternative finishes].'
+  to_confirm: []
+  pictures:
+  - image: null
+    tag: As quoted
+    caption: '[Finish as quoted]'
+  - image: null
+    tag: Alternative
+    caption: '[Alternative finishes]'
+  scenes:
+  - image: null
+    caption: null

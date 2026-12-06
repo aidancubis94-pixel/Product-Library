@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.document | striptags }}: {{ doc.project | striptags }}</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+{%- macro header(run) %}
+<div class="hdr"><img src="assets/spaice-logo-white.png" alt="SPAICE"><div class="run">{{ run | ph }}</div></div>
+{%- endmacro %}
+{%- macro footer(n) %}
+<div class="ftr">
+  <div class="brand"><img src="assets/spaice-logo-white.png" alt="SPAICE"><span>{{ doc.company | ph }}</span></div>
+  <div class="cell" style="width:260.8pt"><div class="lbl">Project</div><div class="val">{{ doc.project | ph }}</div></div>
+  <div class="cell" style="width:175.8pt"><div class="lbl">Prepared for</div><div class="val">{{ doc.prepared_for | ph }}</div></div>
+  <div class="cell" style="width:272.1pt"><div class="lbl">Document</div><div class="val">{{ doc.document | ph }}</div></div>
+  <div class="cell" style="width:175.7pt"><div class="lbl">Issue</div><div class="val">{{ doc.issue | ph }}</div></div>
+  <div class="cell" style="flex:1"><div class="lbl">Page</div><div class="val">{{ n }} of {{ total }}</div></div>
+</div>
+{%- endmacro %}
+{%- macro paras(text) %}{% for t in (text if text is not string else [text]) %}<p class="body">{{ t | ph }}</p>{% endfor %}{% endmacro %}
+{%- macro dashes(items) %}<ul class="dash">{% for t in items %}<li>{{ t | ph }}</li>{% endfor %}</ul>{% endmacro %}
+{%- macro tofollow(text) %}<div class="tofollow">{{ text }}</div>{% endmacro %}
+
+{%- for pg in pages %}
+
+{%- if pg.kind == "cover" %}
+<div class="page cover">
+  <div class="bg">{% if doc.cover_image %}<img src="{{ doc.cover_image }}" alt="">{% else %}{{ tofollow("Cover image to follow") }}{% endif %}</div>
+  <div class="shade"></div>
+  <img class="logo" src="assets/spaice-logo-white.png" alt="SPAICE">
+  <div class="txt">
+    <div class="eyebrow">{{ doc.project_short | ph }}</div>
+    <h1 class="ct">{{ doc.title | ph }}</h1>
+    <div class="sub">{{ doc.subtitle | ph }}</div>
+    <div class="rule"></div>
+    <p class="intro">{{ doc.cover_intro | ph }}</p>
+  </div>
+  <div class="meta">{% for l in doc.cover_meta %}{{ l | ph }}<br>{% endfor %}</div>
+  {% if doc.cover_credit %}<div class="credit">{{ doc.cover_credit | ph }}</div>{% endif %}
+</div>
+
+{%- elif pg.kind == "schedule" %}
+<div class="page">
+  {{ header(pg.run) }}
+  <div class="left" style="width:282pt">
+    <div class="eyebrow">Schedule</div>
+    <h1>{{ pg.title }}</h1>
+    <div class="rule"></div>
+    {% if pg.first %}
+    <h2>What this covers</h2>{{ paras(doc.schedule.covers) }}
+    <h2>What is left out</h2>{{ dashes(doc.schedule.left_out) }}
+    <h2>How to use it</h2>{{ dashes(doc.schedule.how_to_use) }}
+    {% endif %}
+  </div>
+  <table class="sched">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
+    <thead><tr><th>Code</th><th>Item</th><th>Product</th><th>Finish as quoted</th><th>Alternatives</th><th class="r">Qty</th><th class="r">Page</th></tr></thead>
+    <tbody>
+    {% for r in pg.rows %}<tr><td class="code">{{ r.code | ph }}</td><td>{{ r.item | ph }}</td><td>{{ r.product | ph }}</td><td>{{ r.finish | ph }}</td><td>{{ r.alternatives | ph }}</td><td class="r">{{ r.qty | ph }}</td><td class="r">{{ r.page }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if pg.last %}<div class="note" style="left:362.8pt; top:{{ pg.note_y }}pt; width:776.7pt">{{ doc.schedule.footnote | ph }}</div>{% endif %}
+  {{ footer(pg.n) }}
+</div>
+
+{%- elif pg.kind == "selection" %}
+{%- set s = pg.sel %}
+<div class="page">
+  {{ header(pg.run) }}
+  <div class="left">
+    <div class="eyebrow">{{ pg.eyebrow | ph }}</div>
+    <h1>{{ s.title | ph }}</h1>
+    <div class="rule"></div>
+    <h2>What you are looking at</h2>{{ paras(s.looking_at) }}
+    <h2>As quoted</h2>
+    <table class="spec">{% for k, v in s.as_quoted %}<tr><td class="k">{{ k | ph }}</td><td class="v">{{ v | ph }}</td></tr>{% endfor %}</table>
+    {% if s.alternatives %}<h2>Alternative finishes</h2>{{ dashes(s.alternatives) }}{% endif %}
+    {% if s.to_confirm %}<h2>To confirm</h2>{{ dashes(s.to_confirm) }}{% endif %}
+  </div>
+
+  {% for sc in pg.scenes %}
+  <div class="scene" style="left:{{ sc.x }}pt; top:{{ sc.y }}pt; width:{{ sc.w }}pt; height:{{ sc.h }}pt">
+    {% if sc.image %}<img src="{{ sc.image }}" alt="">{% else %}{{ tofollow("Room scene to follow") }}{% endif %}
+  </div>
+  <div class="cap" style="left:{{ sc.x }}pt; top:{{ sc.y + sc.h + 5 }}pt; width:{{ sc.w }}pt">{{ (sc.caption or "Room scene to follow.") | ph }}</div>
+  {% endfor %}
+
+  <div class="cards{% if pg.stacked %} col{% endif %}" style="left:{{ pg.cards.x }}pt; top:{{ pg.cards.y }}pt; width:{{ pg.cards.w }}pt">
+    {% for c in pg.pictures %}
+    <div class="card">
+      <div class="pic {{ c.bg or '' }}">{% if c.image %}<img src="{{ c.image }}" alt="">{% else %}{{ tofollow("Product picture to follow") }}{% endif %}</div>
+      <div class="tag{% if c.quoted %} quoted{% endif %}">{{ c.tag | ph }}</div>
+      <div class="ccap">{{ c.caption | ph }}</div>
+    </div>
+    {% endfor %}
+    {% if pg.stacked %}<div class="note" style="position:static; margin-top:2pt">{{ pg.note | ph }}</div>{% endif %}
+  </div>
+  {% if not pg.stacked %}<div class="note" style="left:{{ pg.note_box.x }}pt; top:{{ pg.note_box.y }}pt; width:{{ pg.note_box.w }}pt">{{ pg.note | ph }}</div>{% endif %}
+  {{ footer(pg.n) }}
+</div>
+{%- endif %}
+{%- endfor %}
+</body>
+</html>
