@@ -35,9 +35,9 @@ selections:
   to_confirm:
   - Button layout and engraving for each keypad.
   pictures:
-  - image: null
+  - image: pictures/control4-contemporary-keypad_C4-KCB-C.png
     tag: As quoted
-    caption: Snow White
+    caption: Snow White keypad, shown without its faceplate
   scenes:
   - image: ../scenes/01-keypad.jpg
     caption: 'Entry: Contemporary keypad in Snow White beside the front door, 1000 above the floor. Drawn to scale
@@ -70,7 +70,7 @@ selections:
   - Whether a screen shares a wall with a keypad, and how the two align.
   - Whether flush mounting options are required.
   pictures:
-  - image: null
+  - image: pictures/control4-t5-8in-in-wall.png
     tag: As quoted
     caption: White
   scenes:
@@ -103,12 +103,9 @@ selections:
   to_confirm:
   - Set-out against the reflected ceiling plans and the downlights.
   pictures:
-  - image: null
-    tag: SP-01, as quoted
-    caption: DALI Phantom E-80, round grille
-  - image: null
-    tag: SP-02, as quoted
-    caption: DALI Phantom E-60, round grille
+  - image: pictures/dali-phantom-e-round.png
+    tag: SP-01 and SP-02, as quoted
+    caption: DALI Phantom E round, grille above the speaker
   scenes:
   - image: ../scenes/03-speakers.jpg
     caption: 'Living room: four Phantom E-80 round grilles for the 4.0 surround, in a lined ceiling. Size approximate.'
@@ -139,7 +136,7 @@ selections:
   - Finish at each terrace.
   - Fixing for each pair, wall or soffit.
   pictures:
-  - image: null
+  - image: pictures/triad-od26-white.png
     tag: As quoted
     caption: White
   scenes:
@@ -171,7 +168,7 @@ selections:
   to_confirm:
   - Soffit or wall mounting at each position.
   pictures:
-  - image: null
+  - image: pictures/luma-820-turret-white.png
     tag: As quoted
     caption: White
   scenes:
@@ -249,7 +246,7 @@ selections:
   - Reader position and height at each door and gate.
   - Wall finish behind each reader.
   pictures:
-  - image: null
+  - image: pictures/inner-range-sifer-994725.png
     tag: AC-01, as quoted
     caption: SIFER keypad reader, black
   - image: null
@@ -291,7 +288,7 @@ selections:
   to_confirm:
   - Corner or wall for the sensor in each room.
   pictures:
-  - image: null
+  - image: pictures/bosch-blue-line-gen2.png
     tag: As quoted
     caption: White
   scenes:
