@@ -40,12 +40,14 @@ python3 build_ffe_schedule.py schedule.yaml schedule.pdf
   finishes" lists and alternative pictures, and the cover and schedule wording stop mentioning them.
 * **Pictures and scenes:** `picture` / `alt_picture` in the scope, or `pictures:` / `scenes:` in the YAML, as
   paths relative to the YAML file. Missing ones print "to follow" frames. Room scenes are made with the
-  Blender library and the room-scene workflow in `projects/6a-hillside-ave/` (see its README). Product pictures can be the
-  manufacturers' or renders from `models/` (`--render` on the product's build script).
+  Blender library and the room-scene workflow in `projects/6a-hillside-ave/` (see its README). **Product pictures must be
+  the manufacturers' original images, never renders** (see `CLAUDE.md`); renders from `models/` are only for
+  the landscape room scenes. If no original can be found, leave the "to follow" frame.
 * **Two scenes:** list two under `scenes:`; they sit side by side, or one above the other with
   `layout: stacked` (product pictures then go in a column on the right).
 * **Card background:** `card_bg: grey` (the keypad pages; colours read best on it), `white` (default), `light`,
-  `dark`, `render` (a studio render from `models/`, which fills the card edge to edge).
+  `dark`, `render` (an image that fills the card edge to edge; kept for older schedules, since product
+  pictures are no longer renders).
 * **Text:** anything still [in brackets] prints highlighted, so an unfinished field can't go out unnoticed.
 
 ## Files

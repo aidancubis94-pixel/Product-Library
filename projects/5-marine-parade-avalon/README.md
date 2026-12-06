@@ -14,7 +14,7 @@ template in `templates/ffe-schedule/`.
 | `scripts/` | `scenes.py` (scene geometry), `place_products.py` and `composite.py` (from the 6A project), `build_scenes.sh` |
 | `scenes/` | Finished room scenes used in the schedule |
 
-Product pictures are studio renders of the Blender models in `models/` (`renders/` in each product folder).
+Product pictures are the manufacturers' original images in `ffe/pictures/` (never renders; see `CLAUDE.md` at the repo root). So far only the DS3 door station has one (supplied by the client side); the rest print "Product picture to follow" until originals are supplied. Renders of the Blender models are used only in the room scenes.
 The rooms show the style of the house from the reference photos; they are not drawings of its rooms.
 
 ## Rebuild

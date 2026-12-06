@@ -24,3 +24,7 @@ The template, scripts and docs are in `templates/ffe-schedule/` (read its README
    Render the pages (pymupdf) and look at them before sending.
 5. Report what is still [in brackets], and offer room scenes (Blender library + the workflow in
    `projects/6a-hillside-ave/README.md`).
+
+**Picture rule:** product pictures are always the manufacturers' original images (or ones the user supplies),
+never renders. Renders from the Blender library are only for the landscape room scenes. If an original can't
+be found, leave the "Product picture to follow" frame and tell the user.

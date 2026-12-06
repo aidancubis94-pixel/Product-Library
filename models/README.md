@@ -17,7 +17,7 @@ Products on hold for missing information are listed in [`OPEN-ITEMS.md`](OPEN-IT
 
 New products are built as models only (`--no-render`). Renders are produced when a project
 document or website element needs them: run the product's script without `--no-render` (or with `--render`).
-For a quick document picture set `PRODUCT_RENDER_VIEWS=front` (or `three-quarter`) and `PRODUCT_RENDER_RES=1000`.
+For a quick single view set `PRODUCT_RENDER_VIEWS=front` (or `three-quarter`) and `PRODUCT_RENDER_RES=1000`. Renders are for checking models and for room scenes only: product pictures in documents must be the manufacturers' original images (see `CLAUDE.md`).
 
 ## Conventions for placing models in scenes
 

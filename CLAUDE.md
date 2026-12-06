@@ -1,0 +1,11 @@
+# Product Library: house rules
+
+## Pictures in documents
+
+* **Product pictures must be original manufacturer images**, never renders. This covers FF&E selection
+  pages, spec sheets and any other place a product is shown on its own. Take them from the manufacturer or
+  distributor (or an image the user supplies), and keep the file in the project's `ffe/pictures/` folder.
+  If no original image can be found, leave the "Product picture to follow" frame and list it for the user;
+  do not fall back to a render.
+* **Renders are only for the landscape room scenes** (the wide in-situ pictures made with the Blender
+  library and the room-scene workflow). The models in `models/` exist for those scenes.
