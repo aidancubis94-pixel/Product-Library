@@ -99,6 +99,7 @@ python build_optex_ap360b.py
 python build_unifi_u6_pro.py
 python build_inner_range_inception_7in.py --finish white   # white | black
 python build_control4_ds3_2module_flush.py
+python render_views.py ../<category>/<product>/<file>.blend front   # one quick view (1000 px) of a built model, for documents
 ```
 
 The newer scripts build the model only by default; add `--render` for studio renders. The older keypad and
