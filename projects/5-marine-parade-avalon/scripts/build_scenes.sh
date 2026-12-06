@@ -12,6 +12,6 @@ python3 composite.py 04-outdoor      --plate m4.jpg  --crop 1344,600,2600  --asp
 python3 composite.py 05-camera       --plate m5.jpg  --crop 1600,800,1100  --aspect $F
 python3 composite.py 06-intercom     --plate m6.jpg  --crop 1200,800,1300  --aspect $F
 python3 composite.py 07a-reader      --plate m7.jpg  --crop 1250,760,1100  --aspect $S
-python3 composite.py 07b-alarm       --plate m8.jpg  --crop 1950,800,1200  --aspect $S
+python3 composite.py 07b-alarm       --plate m1.jpg  --crop 960,760,1000   --aspect $S
 python3 composite.py 08-sensor       --plate m9.jpg  --crop 1950,520,1300  --aspect $F
 python3 composite.py 09-access-point --plate m10.jpg --crop 1400,520,1700  --aspect $F

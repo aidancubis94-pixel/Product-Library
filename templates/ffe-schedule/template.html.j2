@@ -54,11 +54,11 @@
     <h2>How to use it</h2>{{ dashes(doc.schedule.how_to_use) }}
     {% endif %}
   </div>
-  <table class="sched">
-    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"></colgroup>
-    <thead><tr><th>Code</th><th>Item</th><th>Product</th><th>Finish as quoted</th><th>Alternatives</th><th class="r">Qty</th><th class="r">Page</th></tr></thead>
+  <table class="sched{% if not doc.show_alternatives %} noalt{% endif %}">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4">{% if doc.show_alternatives %}<col class="c5">{% endif %}<col class="c6"><col class="c7"></colgroup>
+    <thead><tr><th>Code</th><th>Item</th><th>Product</th><th>Finish as quoted</th>{% if doc.show_alternatives %}<th>Alternatives</th>{% endif %}<th class="r">Qty</th><th class="r">Page</th></tr></thead>
     <tbody>
-    {% for r in pg.rows %}<tr><td class="code">{{ r.code | ph }}</td><td>{{ r.item | ph }}</td><td>{{ r.product | ph }}</td><td>{{ r.finish | ph }}</td><td>{{ r.alternatives | ph }}</td><td class="r">{{ r.qty | ph }}</td><td class="r">{{ r.page }}</td></tr>
+    {% for r in pg.rows %}<tr><td class="code">{{ r.code | ph }}</td><td>{{ r.item | ph }}</td><td>{{ r.product | ph }}</td><td>{{ r.finish | ph }}</td>{% if doc.show_alternatives %}<td>{{ r.alternatives | ph }}</td>{% endif %}<td class="r">{{ r.qty | ph }}</td><td class="r">{{ r.page }}</td></tr>
     {% endfor %}
     </tbody>
   </table>

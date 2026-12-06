@@ -1,11 +1,14 @@
+alternatives: false
 project:
   project: 5-7 Marine Parade, Avalon
   quote_ref: '7106'
   revision: A
   date: 7 December 2026
   prepared_for: Architect review
-  cover_image: null
+  cover_image: ../cover/cover.jpg
   project_short: 5-7 Marine Parade
+  cover_credit: Artist’s impression drawn from the lighting plans and the lighting designer’s reference photos;
+    not the architect’s design
 selections:
 - title: Lighting keypads
   category: keypads
@@ -18,7 +21,6 @@ selections:
     item: Lighting keypad
     product: Control4 Contemporary wired keypad with 1-gang Contemporary faceplate
     finish: Snow White
-    alternatives: Any of the 10 Contemporary colours, or a metal faceplate
     qty: 35x
   as_quoted:
   - - Product
@@ -29,11 +31,7 @@ selections:
     - 35x
   - - Where
     - One per room; two in Living & Dining and in the Master Bedroom.
-  alternatives:
-  - 'Satin colours: Aluminum, Biscuit, Midnight Black.'
-  - 'Gloss colours: Black, Brown, Gray, Ivory, Light Almond, White.'
-  - 'Metal faceplates: Chrome, Matte Stainless, Satin Nickel, Venetian Bronze, with buttons in any of the colours
-    above.'
+  alternatives: []
   to_confirm:
   - Specify alternate finishes in any rooms.
   - Button layout and engraving for each keypad.
@@ -41,12 +39,6 @@ selections:
   - image: ../../../models/lighting/control4-contemporary-wired-keypad/renders/control4-contemporary-wired-keypad_1-1-1-1-1-1_SW-SW_front.png
     tag: As quoted
     caption: Snow White
-  - image: ../../../models/lighting/control4-contemporary-wired-keypad/renders/control4-contemporary-wired-keypad_1-1-1-1-1-1_MB-MB_front.png
-    tag: Alternative
-    caption: Midnight Black (satin)
-  - image: ../../../models/lighting/control4-contemporary-wired-keypad/renders/control4-contemporary-wired-keypad_1-1-1-1-1-1_SW-SN_front.png
-    tag: Alternative
-    caption: Satin Nickel faceplate, Snow White buttons
   scenes:
   - image: ../scenes/01-keypad.jpg
     caption: 'Entry: Contemporary keypad in Snow White beside the front door, 1000 above the floor. Drawn to scale
@@ -60,7 +52,6 @@ selections:
     item: In-wall touchscreen, 8 inch
     product: Control4 T5 8 inch in-wall touchscreen
     finish: White
-    alternatives: Midnight Black, matte trim (C4-T5IW8-MB)
     qty: 3x
   as_quoted:
   - - Product
@@ -73,8 +64,7 @@ selections:
     - 3x
   - - Where
     - Kitchen, Master Bedroom, Upper Floor Hallway.
-  alternatives:
-  - Midnight Black, matte trim (C4-T5IW8-MB).
+  alternatives: []
   to_confirm:
   - Finish of the screen surround.
   - Position and height of each screen.
@@ -84,9 +74,6 @@ selections:
   - image: ../../../models/touchscreens-intercom/control4-t5-8in-in-wall/renders/control4-t5-8in-in-wall_WH_front.png
     tag: As quoted
     caption: White
-  - image: ../../../models/touchscreens-intercom/control4-t5-8in-in-wall/renders/control4-t5-8in-in-wall_MB_front.png
-    tag: Alternative
-    caption: Midnight Black, matte trim (C4-T5IW8-MB)
   scenes:
   - image: ../scenes/02-touchscreen.jpg
     caption: 'Kitchen: T5 8 inch touchscreen in white beside the pantry, 1400 above the floor. Drawn to scale from
@@ -98,14 +85,12 @@ selections:
   - code: SP-01
     item: In-ceiling speaker, surround
     product: DALI Phantom E-80
-    finish: '[Round or square grille], white'
-    alternatives: Square grille
+    finish: Round grille, white
     qty: 4x
   - code: SP-02
     item: In-ceiling speaker, stereo
     product: DALI Phantom E-60
-    finish: '[Round or square grille], white'
-    alternatives: Square grille
+    finish: Round grille, white
     qty: 4x
   as_quoted:
   - - In-ceiling speaker, surround
@@ -113,12 +98,9 @@ selections:
   - - In-ceiling speaker, stereo
     - 'DALI Phantom E-60. Grille 258 mm, cut-out 225 mm. 4x: Living Room 2x, Master Bedroom 2x.'
   - - Finish as quoted
-    - '[Round or square grille], white'
-  alternatives:
-  - 'In-ceiling speaker, surround: Square grille.'
-  - 'In-ceiling speaker, stereo: Square grille.'
+    - Round grille, white
+  alternatives: []
   to_confirm:
-  - Round or square grille.
   - Set-out against the reflected ceiling plans and the downlights.
   pictures:
   - image: ../../../models/audio-visual/dali-phantom-e-ceiling/renders/dali-phantom-e-ceiling_e-80_front.png
@@ -127,9 +109,6 @@ selections:
   - image: ../../../models/audio-visual/dali-phantom-e-ceiling/renders/dali-phantom-e-ceiling_e-60_front.png
     tag: SP-02, as quoted
     caption: DALI Phantom E-60, round grille
-  - image: null
-    tag: Alternative to SP-01 and SP-02
-    caption: Square grille
   scenes:
   - image: ../scenes/03-speakers.jpg
     caption: 'Living room: four Phantom E-80 round grilles for the 4.0 surround, in a lined ceiling. Size approximate.'
@@ -142,7 +121,6 @@ selections:
     item: Outdoor speakers, pair
     product: Triad OD26 on-wall
     finish: White
-    alternatives: Black
     qty: 2x
   as_quoted:
   - - Product
@@ -155,8 +133,7 @@ selections:
     - 2x
   - - Where
     - Terrace 1x pair, Deck 1 1x pair.
-  alternatives:
-  - Black.
+  alternatives: []
   to_confirm:
   - Finish at each terrace.
   - Fixing for each pair, wall or soffit.
@@ -164,9 +141,6 @@ selections:
   - image: ../../../models/audio-visual/triad-od26/renders/triad-od26_white_three-quarter.png
     tag: As quoted
     caption: White
-  - image: ../../../models/audio-visual/triad-od26/renders/triad-od26_black_three-quarter.png
-    tag: Alternative
-    caption: Black
   scenes:
   - image: ../scenes/04-outdoor.jpg
     caption: 'Terrace: a pair of Triad OD26 in white on the sandstone wall under the soffit. Size approximate.'
@@ -177,14 +151,13 @@ selections:
   - code: CM-01
     item: Turret camera
     product: Luma 820 series 8 MP turret, AI detection
-    finish: '[White or black]'
-    alternatives: White or black
+    finish: White
     qty: 9x
   as_quoted:
   - - Product
     - Luma 820 series 8 MP turret, AI detection
   - - Finish as quoted
-    - '[White or black]'
+    - White
   - - Size
     - 95 mm across and 83 mm deep
   - - Quantity
@@ -192,18 +165,13 @@ selections:
   - - Where
     - Street, Driveway, Deck 1, Bedroom 1 external, Side of House 1 and 2, Lounge external, Terrace 2, Wellness
       external.
-  alternatives:
-  - White or black.
+  alternatives: []
   to_confirm:
-  - Finish by soffit and wall colour.
   - Soffit or wall mounting at each position.
   pictures:
   - image: ../../../models/network-cameras/luma-turret-camera/renders/luma-turret-camera_white_three-quarter.png
-    tag: Option
+    tag: As quoted
     caption: White
-  - image: ../../../models/network-cameras/luma-turret-camera/renders/luma-turret-camera_black_three-quarter.png
-    tag: Option
-    caption: Black
   scenes:
   - image: ../scenes/05-camera.jpg
     caption: 'Eave soffit: Luma 820 turret in white, close to the wall. Size approximate.'
@@ -217,7 +185,6 @@ selections:
     item: Gate intercom
     product: Control4 DS3 2-module keypad door station, flush mount
     finish: Black
-    alternatives: Not reviewed
     qty: 1x
   as_quoted:
   - - Product
@@ -230,8 +197,7 @@ selections:
     - 1x
   - - Where
     - Front gate.
-  alternatives:
-  - Alternatives have not been reviewed.
+  alternatives: []
   to_confirm:
   - Position and height on the gate pier.
   - Pier construction. The flush back box is built into the pier before the stone goes on.
@@ -253,34 +219,30 @@ selections:
     item: Keypad reader
     product: Inner Range SIFER keypad with smart card reader
     finish: Black
-    alternatives: Fasttel FTB23KF recessed keypad
     qty: 2x
   - code: AC-02
     item: Alarm keypad
     product: Inner Range Inception 7 inch touchscreen interface
     finish: White
-    alternatives: Not reviewed
     qty: 1x
   - code: AC-03
     item: Exit button
     product: X2 stainless steel dome exit button
     finish: Stainless steel
-    alternatives: Not reviewed
     qty: 3x
   as_quoted:
   - - Keypad reader
     - 'Inner Range SIFER keypad with smart card reader (IR-994725), Black. 106 mm tall, 64 mm wide and 18 mm deep.
       2x: Entry Door, Laundry.'
   - - Alarm keypad
-    - 'Inner Range Inception 7 inch touchscreen interface, White. 192 mm wide, 116 mm tall and 16 mm deep. 1x: [Position].'
+    - 'Inner Range Inception 7 inch touchscreen interface, White. 192 mm wide, 116 mm tall and 16 mm deep. 1x: inside,
+      beside the front door.'
   - - Exit button
     - 'X2 stainless steel dome exit button, Stainless steel. 115 mm tall and 40 mm wide. 3x: Entry Door, Pedestrian
       Gate, Laundry.'
-  alternatives:
-  - 'Keypad reader: Fasttel FTB23KF recessed keypad.'
+  alternatives: []
   to_confirm:
   - Reader position and height at each door and gate.
-  - Whether the alarm keypads sit inside joinery or on the wall.
   - Wall finish behind each reader.
   pictures:
   - image: ../../../models/security/inner-range-sifer-keypad/renders/inner-range-sifer-keypad_front.png
@@ -292,16 +254,13 @@ selections:
   - image: ../../../models/security/x2-exit-button/renders/x2-exit-button_front.png
     tag: AC-03, as quoted
     caption: X2 dome exit button, stainless
-  - image: null
-    tag: Alternative to AC-01
-    caption: Fasttel FTB23KF recessed keypad
   scenes:
   - image: ../scenes/07a-reader.jpg
     caption: 'Entry door: SIFER reader in black on the latch side, 1150 above the threshold. Drawn to scale from
       the 2.4 m door.'
   - image: ../scenes/07b-alarm.jpg
-    caption: 'Laundry: Inception touchscreen (1500) above an exit button (1100) beside the garden door. Position
-      of the alarm keypad to confirm.'
+    caption: 'Entry hall: Inception touchscreen (1500) beside the front door, above the exit button (1100). Drawn
+      to scale from the 2.4 m door.'
   layout: stacked
 - title: Sensors
   category: sensors
@@ -311,7 +270,6 @@ selections:
     item: Security motion sensor, wall
     product: Bosch Blue Line PIR detector 12 m
     finish: White
-    alternatives: None identified
     qty: 11x
   as_quoted:
   - - Product
@@ -324,8 +282,7 @@ selections:
     - 11x
   - - Where
     - Garage, Wellness, Entry, Kitchen, Dining, Lounge, Bedroom 1, Master Bedroom, Robe, Bedroom 2, Bedroom 3.
-  alternatives:
-  - No alternative finish has been identified.
+  alternatives: []
   to_confirm:
   - Corner or wall for the sensor in each room.
   pictures:
@@ -345,7 +302,6 @@ selections:
     item: Wi-Fi access point, ceiling
     product: UniFi U6 Pro Wi-Fi 6 access point
     finish: White
-    alternatives: Not reviewed
     qty: 7x
   as_quoted:
   - - Product
@@ -358,8 +314,7 @@ selections:
     - 7x
   - - Where
     - '[Ceiling positions].'
-  alternatives:
-  - Alternatives have not been reviewed.
+  alternatives: []
   to_confirm:
   - Ceiling positions against the reflected ceiling plans.
   - Surface or flush mounting.
@@ -379,19 +334,16 @@ selections:
     item: External siren and strobe
     product: X2 combination siren and strobe with status LED
     finish: As supplied
-    alternatives: Not reviewed
     qty: 1x
   - code: SR-02
     item: Internal sounder, flush
     product: Flush mount screamer 12V DC
     finish: As supplied
-    alternatives: Not reviewed
     qty: 2x
   - code: SR-03
     item: Wireless repeater
     product: Paradox wireless repeater
     finish: As supplied
-    alternatives: Not reviewed
     qty: 2x
   as_quoted:
   - - External siren and strobe
@@ -404,8 +356,7 @@ selections:
     - As supplied
   - - Where
     - As placed on the automation plans.
-  alternatives:
-  - Alternatives have not been reviewed.
+  alternatives: []
   to_confirm: []
   pictures:
   - image: null
@@ -428,7 +379,6 @@ selections:
     item: Door contact, recessed in the frame
     product: Stubby flush mount reed switch
     finish: As supplied
-    alternatives: Not reviewed
     qty: 3x
   as_quoted:
   - - Product
@@ -439,8 +389,7 @@ selections:
     - 3x
   - - Where
     - As placed on the automation plans.
-  alternatives:
-  - Alternatives have not been reviewed.
+  alternatives: []
   to_confirm: []
   pictures:
   - image: null

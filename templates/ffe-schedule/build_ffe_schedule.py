@@ -63,6 +63,17 @@ CARDS_Y = 532.9
 GAP = 14.2
 TABLE_TOP, TABLE_BOTTOM = 104.3, 758.0
 COLS = [54.4, 194.2, 155.3, 124.3, 132.0, 46.6, 69.9]
+COLS_NOALT = [54.4, 214.2, 267.3, 124.3, 0, 46.6, 69.9]   # alternatives: false
+NOALT_TEXT = {
+    "cover_intro": ("The fittings that will be seen on the walls, ceilings and gates of the house: what the quote "
+                    "carries and the finish it is priced in."),
+    "covers": ("Every automation and security fitting in the {company} scope that is visible in the finished house, "
+               "with its quantity and the finish it is quoted in. Each of the {n} selections has its own page."),
+    "how_to_use": ["Finishes shown as quoted are what the price carries. A change of finish is priced on request.",
+                   "Positions come from the automation plans and are confirmed at set-out.",
+                   "Samples can be supplied for any finish."],
+    "footnote": "Quantities are read from our quotation{quote}.",
+}
 
 
 def ph(text):
@@ -94,10 +105,12 @@ def code_list(codes):
     return ", ".join(out)
 
 
-def row_height(r):
+def row_height(r, cols=COLS):
     """Estimated height of a schedule-table row, for paging the table."""
     lines = 1
-    for text, w in zip([r.get(k, "") for k in ("code", "item", "product", "finish", "alternatives", "qty", "page")], COLS):
+    for text, w in zip([r.get(k, "") for k in ("code", "item", "product", "finish", "alternatives", "qty", "page")], cols):
+        if not w:
+            continue
         chars_per_line = max((w - 12.8) / 4.55, 1)
         lines = max(lines, math.ceil(len(str(text or "")) / chars_per_line))
     return 10.96 * lines + 10.8
@@ -129,7 +142,17 @@ def build(data_path, out_pdf, html_out=None):
 
     sels = [s for s in (data.get("selections") or []) if s.get("page", True)]
     n_sel = len(sels)
+    show_alt = data.get("alternatives", True) is not False
+    doc["show_alternatives"] = show_alt
     sch = dict(SCHEDULE_DEFAULTS)
+    if not show_alt:
+        sch.update({k: v for k, v in NOALT_TEXT.items() if k != "cover_intro"})
+        if not (data.get("project") or {}).get("cover_intro"):
+            doc["cover_intro"] = NOALT_TEXT["cover_intro"]
+        for s in sels:
+            s["alternatives"] = []
+            s["pictures"] = [p for p in (s.get("pictures") or [])
+                             if "ALTERNATIVE" not in str(p.get("tag", "")).upper()]
     sch.update(data.get("schedule") or {})
     quote = doc.get("quote_ref")
     sch["covers"] = sch["covers"].format(company=doc["company"], n=n_sel)
@@ -154,7 +177,7 @@ def build(data_path, out_pdf, html_out=None):
     pages = [dict(kind="cover")]
     chunks, cur, h = [], [], 0.0
     for r in rows:
-        rh = row_height(r)
+        rh = row_height(r, COLS if show_alt else COLS_NOALT)
         if cur and h + rh > TABLE_BOTTOM - TABLE_TOP:
             chunks.append(cur); cur, h = [], 0.0
         cur.append(r); h += rh

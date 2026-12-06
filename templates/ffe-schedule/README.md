@@ -35,7 +35,9 @@ python3 build_ffe_schedule.py schedule.yaml schedule.pdf
   `outdoor-speakers` or `tv-audio` in the category column. Sirens, contacts and TV audio are listed in the table
   but get no page (`page: false`). Add a category by adding an entry.
 * **Alternatives:** blank prints "Not reviewed"; "None identified" means they were looked for and none exist.
-  Several are separated with `;`.
+  Several are separated with `;`. To leave alternatives out of a schedule altogether, put `alternatives: false`
+  at the top of the YAML: the table loses its Alternatives column, the selection pages lose their "Alternative
+  finishes" lists and alternative pictures, and the cover and schedule wording stop mentioning them.
 * **Pictures and scenes:** `picture` / `alt_picture` in the scope, or `pictures:` / `scenes:` in the YAML, as
   paths relative to the YAML file. Missing ones print "to follow" frames. Room scenes are made with the
   Blender library and the room-scene workflow in `projects/6a-hillside-ave/` (see its README). Product pictures can be the

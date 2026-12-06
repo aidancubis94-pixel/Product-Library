@@ -76,6 +76,7 @@ ul.dash li::before { content: ""; position: absolute; left: 0; top: 0.72em; widt
 
 .cards { position: absolute; display: flex; gap: 14.2pt; }
 .card { flex: 1 1 0; display: flex; flex-direction: column; }
+.cards:not(.col) .card { max-width: 232.4pt; }   /* one or two pictures keep the three-across size */
 .card .pic { height: 175.8pt; position: relative; background: #fff; border: 0.5pt solid var(--rule); }
 .card .pic.grey { background: var(--card-grey); border: none; }
 .card .pic.dark { background: #000; border: none; }
@@ -128,3 +129,4 @@ table.sched col.c7 { width: 69.9pt; }
                letter-spacing: 0.25em; text-transform: uppercase; }
 .cover .credit { position: absolute; left: 68pt; top: 781pt; font-size: 6.6pt; color: #dbdbe0; }
 .cover .ph { background: rgba(184, 160, 126, 0.22); color: #e9d9bd; }
+table.sched.noalt col.c2 { width: 214.2pt; } table.sched.noalt col.c3 { width: 267.3pt; }

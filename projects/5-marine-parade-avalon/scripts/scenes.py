@@ -67,6 +67,7 @@ SCENES = {
                         products=[dict(blend=E80, pos=(x, y, 2.7)) for y in (3.4, 5.6) for x in (-1.6, 1.6)],
                         catchers=[("z", 2.7, (0, 4.5), 14)],
                         lights=[dict(name="Window", loc=(0, 7.0, 1.4), target=(0, 4, 2.7), energy=2500, size=6)],
+                        exposure_bias=-1.2,
                         **INTERIOR),
     # 04 Outdoor speakers: covered terrace, pair high on the sandstone wall either side of the 2.4 m slider
     # (394-1164 px), centres 2.2 m above the deck, below the 2.5 m soffit
@@ -92,11 +93,12 @@ SCENES = {
     "07a-reader": wall_scene("m7.jpg", ppm=461, floor_v=1256,
                              products=[dict(blend=RD, pixel=(1326 + 0.15 * 461, 1256 - 1.15 * 461))],
                              lights=SUN, **DAYLIGHT),
-    # 07b Alarm touchscreen (1500 AFFL) above the exit button (1100 AFFL) beside the laundry's garden door
-    "07b-alarm": wall_scene("m8.jpg", ppm=440, floor_v=1376,
-                            products=[dict(blend=IN, pixel=(1950, 1376 - 1.5 * 440)),
-                                      dict(blend=XB, pixel=(1950, 1376 - 1.1 * 440))],
-                            lights=[dict(name="Window", loc=(4.0, 1.0, 1.8), target=(0.5, 4.5, 1.3), energy=700, size=3)],
+    # 07b Alarm touchscreen (1500 AFFL, 200 mm off the architrave) above the exit button (1100 AFFL, 120 mm
+    # off) on the latch side of the front door, inside: the entry hall plate (m1), as 01
+    "07b-alarm": wall_scene("m1.jpg", ppm=461, floor_v=1366,
+                            products=[dict(blend=IN, pixel=(864 + 0.296 * 461, 1366 - 1.5 * 461)),
+                                      dict(blend=XB, pixel=(864 + 0.12 * 461, 1366 - 1.1 * 461))],
+                            lights=[dict(name="Key", loc=(-4, 1.0, 2.4), target=(0.5, 4.0, 1.3), energy=900, size=3)],
                             **INTERIOR),
     # 08 Bosch Blue Line: master bedroom, high on the wall (top 100 mm below the 2.52 m ceiling) left of the
     # 2.4 m door (250-1390 px)
