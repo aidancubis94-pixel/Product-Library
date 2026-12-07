@@ -44,7 +44,7 @@ selections:
     caption: Indicative tones, confirm against samples
   scenes:
   - image: ../scenes/01-keypad.jpg
-    caption: 'Entry: Contemporary keypad in Snow White beside the front door, 1000 above the floor. Drawn to scale
+    caption: 'Entry: Contemporary keypad in Snow White beside the front door, 1000 above the floor, shown with Control4''s own image. Drawn to scale
       from the 2.4 m door.'
 - title: Touchscreens
   category: touchscreens
@@ -277,7 +277,7 @@ selections:
     caption: X2 dome exit button, stainless
   scenes:
   - image: ../scenes/07a-reader.jpg
-    caption: 'Entry door: SIFER reader in black on the latch side, 1150 above the threshold. Drawn to scale from
+    caption: 'Entry door: SIFER reader in black on the latch side, 1150 above the threshold, shown with Inner Range''s own image. Drawn to scale from
       the 2.4 m door.'
   - image: ../scenes/07b-alarm.jpg
     caption: 'Entry hall: Inception touchscreen (1500) beside the front door, above the exit button (1100). Drawn
@@ -313,7 +313,7 @@ selections:
     caption: White, the only colour Bosch lists
   scenes:
   - image: ../scenes/08-sensor.jpg
-    caption: 'Master bedroom: Bosch Blue Line in white, high on the wall beside the door. Drawn to scale from the
+    caption: 'Master bedroom: Bosch Blue Line in white, high on the wall beside the door, shown with Bosch''s own image. Drawn to scale from the
       2.4 m door.'
   card_bg: white
 - title: Wi-Fi access points
@@ -340,13 +340,17 @@ selections:
   alternatives: []
   to_confirm:
   - Ceiling positions against the reflected ceiling plans.
-  - '[Recessed ceiling mount: Ubiquiti lists none for the U6 Pro. Its recessed mount nanoHD-RCM-3 suits the U6+ and U6 Lite only]'
+  - '[WS-NC recessed ceiling mount: listed for the UAP-AC-Pro; confirm it fits the U6 Pro]'
   - Surface or flush mounting.
   - Whether the access points are to be hidden in joinery, behind access panels or behind air-conditioning grilles.
   pictures:
   - image: null
     tag: As quoted
     caption: White; Ubiquiti lists no other colours
+  - image: pictures/ws-nc-recessed-mount.jpg
+    bg: render
+    tag: Other mounting
+    caption: Recessed in the ceiling, WS-NC mount
   scenes:
   - image: ../scenes/09-access-point.jpg
     caption: 'Upper floor hallway: UniFi U6 Pro in white, ceiling mounted. Size approximate.'

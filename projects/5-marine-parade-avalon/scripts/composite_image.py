@@ -5,7 +5,7 @@ rendered model, and write the room scene. Used where the image shows the product
         --size 0.130,0.257 --ppm 455 --at 1324,740 --crop 1200,800,1300 --aspect 1.7065
 
 --size: product width,height in metres; --ppm: plate pixels per metre on that wall; --at: product centre in
-plate pixels; --crop/--aspect as composite.py. The plate is used at 2x (from plates/up/ when present).
+plate pixels; --crop/--aspect as composite.py; --gain matches the image to the plate's exposure. The plate is used at 2x (from plates/up/ when present).
 """
 import argparse
 import os
@@ -23,6 +23,8 @@ ap.add_argument("--at", required=True)
 ap.add_argument("--crop", required=True)
 ap.add_argument("--aspect", type=float, default=1.7065)
 ap.add_argument("--width", type=int, default=3000)
+ap.add_argument("--gain", type=float, default=1.0, help="exposure match: scale the product image's brightness")
+ap.add_argument("--tint", default="1,1,1", help="r,g,b multipliers to match the plate's light colour")
 a = ap.parse_args()
 
 K = 2
@@ -37,6 +39,10 @@ prod = prod.crop(prod.split()[-1].getbbox())
 sw, sh = (float(v) for v in a.size.split(","))
 w, h = round(sw * a.ppm * K), round(sh * a.ppm * K)
 prod = prod.resize((w, h), Image.LANCZOS)
+tint = [float(t) * a.gain for t in a.tint.split(",")]
+if tint != [1.0, 1.0, 1.0]:
+    bands = [b.point(lambda v, t=t: min(255, round(v * t))) for b, t in zip(prod.convert("RGB").split(), tint)]
+    prod = Image.merge("RGBA", (*bands, prod.split()[-1]))
 cx, cy = (float(v) * K for v in a.at.split(","))
 x0, y0 = round(cx - w / 2), round(cy - h / 2)
 

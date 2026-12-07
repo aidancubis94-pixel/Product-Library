@@ -43,3 +43,8 @@ composite falls back to a Lanczos upscale.
 * The DS3 2-module flush frame is modelled at the DS2 size (130 x 257 mm); the DS3 size is to confirm
   (`models/OPEN-ITEMS.md`, item 2).
 * Square Phantom grille and the Fasttel FTB23KF keypad are not modelled, so their pictures are to follow.
+
+Room scenes 01, 06, 07a and 08 place the manufacturer's own product image in the plate
+(`scripts/composite_image.py`, cut-outs in `ffe/pictures/*_cutout.png`) instead of our rendered model, because the
+image shows the product better. The others still use the models: 02 (the T5 images are angled), 03 and 05
+(products seen from below), 04 (Triad has no front-on white image), 07b and 09 (no manufacturer image yet).
