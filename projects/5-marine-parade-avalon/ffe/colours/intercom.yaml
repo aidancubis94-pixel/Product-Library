@@ -1,0 +1,7 @@
+# Control4 DS2/DS3 configuration guide: 2-module flush frame in three finishes (the guide's images don't
+# show the bronze apart from the black, so the samples are drawn)
+rows:
+  - items:
+      - {name: Black, code: C4-DS2-2M-FM-BL, rgb: [38, 40, 42], shape: frame2, selected: true}
+      - {name: Brushed Nickel, code: Frame, rgb: [178, 176, 170], shape: frame2}
+      - {name: Venetian Bronze, code: Frame, rgb: [84, 66, 52], shape: frame2}

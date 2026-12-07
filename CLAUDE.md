@@ -10,3 +10,12 @@
   do not fall back to a render.
 * **Renders are only for the landscape room scenes** (the wide in-situ pictures made with the Blender
   library and the room-scene workflow). The models in `models/` exist for those scenes.
+
+## Colour options on FF&E selection pages
+
+* **Every selection page shows the colours available**, in a "Colours available" card beside the product
+  picture (made with `templates/ffe-schedule/colour_chart.py`; the quoted colour is outlined "As quoted").
+* Use the **manufacturer's own colour images** (one per colour, e.g. from the datasheets in `spec-sheets/`)
+  whenever they exist. Otherwise draw samples, and caption the card "Indicative tones, confirm against samples".
+* Colours, names and codes come only from the manufacturer's data. If the options aren't known, show the quoted
+  finish and add "[Colour options ... to confirm]" to the page's to-confirm list; never guess a range.

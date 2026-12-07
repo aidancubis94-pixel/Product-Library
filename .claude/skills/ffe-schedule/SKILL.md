@@ -28,3 +28,7 @@ The template, scripts and docs are in `templates/ffe-schedule/` (read its README
 **Picture rule:** product pictures are always the manufacturers' original images (or ones the user supplies),
 never renders. Renders from the Blender library are only for the landscape room scenes. If an original can't
 be found, leave the "Product picture to follow" frame and tell the user.
+
+**Colour rule:** every selection page has a "Colours available" card next to the product picture, made with
+`templates/ffe-schedule/colour_chart.py`: the manufacturer's colour images if they have them, otherwise drawn
+samples captioned as indicative. Colours come only from manufacturer data; unknown ranges go in to_confirm.

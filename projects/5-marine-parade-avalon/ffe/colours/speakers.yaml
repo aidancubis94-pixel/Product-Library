@@ -1,0 +1,5 @@
+# DALI Phantom E catalogue: white grilles, round as supplied, square cover as an accessory; images from the catalogue
+rows:
+  - items:
+      - {name: Round grille, code: White · as supplied, image: ../pictures/colours/dali-phantom-e_round-grille.png, selected: true}
+      - {name: Square grille, code: White · accessory, image: ../pictures/colours/dali-phantom-e_square-grille.png}

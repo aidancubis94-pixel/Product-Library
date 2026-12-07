@@ -1,0 +1,5 @@
+# Control4 T5 in-wall spec sheet: two colours, images from the spec sheet
+rows:
+  - items:
+      - {name: White, code: Gloss · C4-T5IW8-WH, image: ../pictures/colours/control4-t5-8in_WH.png, selected: true}
+      - {name: Midnight Black, code: Matte · C4-T5IW8-MB, image: ../pictures/colours/control4-t5-8in_MB.png}

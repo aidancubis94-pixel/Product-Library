@@ -1,0 +1,7 @@
+# SIFER: one version (994725) in the Inner Range datasheet, image from it. Inception and X2: no datasheet on
+# file, so only the quoted finish is shown and the options are a to-confirm item on the page.
+rows:
+  - items:
+      - {name: SIFER reader, code: Black · one version, image: ../pictures/inner-range-sifer-994725.png, selected: true}
+      - {name: Inception 7 inch, code: White · others TBC, rgb: [246, 246, 244], shape: screen, selected: true}
+      - {name: X2 exit button, code: Stainless · others TBC, rgb: [190, 190, 186], shape: swatch, selected: true}

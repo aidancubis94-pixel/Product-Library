@@ -1,0 +1,4 @@
+# UniFi U6 Pro tech specs list no colour options (polycarbonate enclosure); the quoted white only
+rows:
+  - items:
+      - {name: White, code: No other colours listed, rgb: [246, 246, 244], shape: dome, selected: true}

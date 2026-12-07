@@ -14,7 +14,7 @@ template in `templates/ffe-schedule/`.
 | `scripts/` | `scenes.py` (scene geometry), `place_products.py` and `composite.py` (from the 6A project), `build_scenes.sh` |
 | `scenes/` | Finished room scenes used in the schedule |
 
-Product pictures are the manufacturers' original images in `ffe/pictures/` (never renders; see `CLAUDE.md` at the repo root): the DS3 and keypad (Snow White) images were supplied by the user, the rest are taken from the manufacturer datasheets in `spec-sheets/`. Still to follow: Inner Range Inception 7 inch, X2 exit button, UniFi U6 Pro (no datasheet image on file). Renders of the Blender models are used only in the room scenes.
+Product pictures are the manufacturers' original images in `ffe/pictures/` (never renders; see `CLAUDE.md` at the repo root): the DS3 and keypad (Snow White) images were supplied by the user, the rest are taken from the manufacturer datasheets in `spec-sheets/`. Still to follow: Inner Range Inception 7 inch, X2 exit button, UniFi U6 Pro (no datasheet image on file). Renders of the Blender models are used only in the room scenes. Each page also has a "Colours available" card: chart specs in `ffe/colours/*.yaml`, built with `templates/ffe-schedule/colour_chart.py` into `ffe/pictures/colours/`.
 The rooms show the style of the house from the reference photos; they are not drawings of its rooms.
 
 ## Rebuild
