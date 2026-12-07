@@ -35,8 +35,7 @@ selections:
   to_confirm:
   - Button layout and engraving for each keypad.
   pictures:
-  - image: pictures/control4-contemporary-keypad_SW_hero.png
-    bg: render
+  - image: pictures/control4-contemporary-keypad_SW.png
     tag: As quoted
     caption: Snow White, 1-gang Contemporary faceplate
   scenes:
