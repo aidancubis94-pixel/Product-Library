@@ -43,12 +43,13 @@ python3 build_ffe_schedule.py schedule.yaml schedule.pdf
   Blender library and the room-scene workflow in `projects/6a-hillside-ave/` (see its README). **Product pictures must be
   the manufacturers' original images, never renders** (see `CLAUDE.md`); renders from `models/` are only for
   the landscape room scenes. If no original can be found, leave the "to follow" frame.
-* **Colours available:** every selection page gets a colour options card beside the product picture.
-  Write a small chart YAML (format in the docstring of `colour_chart.py`) and run
-  `python3 colour_chart.py <chart.yaml> <chart.png>`, then list the PNG under `pictures:` with
-  `tag: Colours available`. Use the manufacturer's colour images where they exist (`image:`); otherwise drawn
-  samples (`rgb:` + `shape:`), captioned "Indicative tones, confirm against samples". Colours and codes come
-  from the manufacturer's data only; unknown options go in `to_confirm` as a [bracketed] item.
+* **Other colours:** every selection page gets a card of the *alternative* colours beside the product picture
+  (the quoted colour is already pictured, so it isn't repeated). Write a small chart YAML (format in the
+  docstring of `colour_chart.py`) and run `python3 colour_chart.py <chart.yaml> <chart.png>`, then list the PNG
+  under `pictures:` with `tag: Other colours` (add `wide: true` to both for many colours). Use the manufacturer's
+  colour images where they exist (`image:`); otherwise drawn samples (`rgb:` + `shape:`), captioned "Indicative
+  tones, confirm against samples". Colours and codes come from the manufacturer's data only. One colour only:
+  no card, say so in the product caption. Unknown options go in `to_confirm` as a [bracketed] item.
 * **Two scenes:** list two under `scenes:`; they sit side by side, or one above the other with
   `layout: stacked` (product pictures then go in a column on the right).
 * **Card background:** `card_bg: grey` (the keypad pages; colours read best on it), `white` (default), `light`,

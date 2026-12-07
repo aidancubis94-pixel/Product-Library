@@ -90,7 +90,7 @@
 
   <div class="cards{% if pg.stacked %} col{% endif %}" style="left:{{ pg.cards.x }}pt; top:{{ pg.cards.y }}pt; width:{{ pg.cards.w }}pt">
     {% for c in pg.pictures %}
-    <div class="card">
+    <div class="card{% if c.wide %} wide{% endif %}">
       <div class="pic {{ c.bg or '' }}">{% if c.image %}<img src="{{ c.image }}" alt="">{% else %}{{ tofollow("Product picture to follow") }}{% endif %}</div>
       <div class="tag{% if c.quoted %} quoted{% endif %}">{{ c.tag | ph }}</div>
       <div class="ccap">{{ c.caption | ph }}</div>

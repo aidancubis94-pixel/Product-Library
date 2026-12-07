@@ -13,9 +13,12 @@
 
 ## Colour options on FF&E selection pages
 
-* **Every selection page shows the colours available**, in a "Colours available" card beside the product
-  picture (made with `templates/ffe-schedule/colour_chart.py`; the quoted colour is outlined "As quoted").
+* **Every selection page lists the other colours available**, in an "Other colours" card beside the product
+  picture (made with `templates/ffe-schedule/colour_chart.py`). Show only the alternatives: the quoted colour is
+  already the product picture, and leaving it out keeps the alternatives large enough to read.
 * Use the **manufacturer's own colour images** (one per colour, e.g. from the datasheets in `spec-sheets/`)
   whenever they exist. Otherwise draw samples, and caption the card "Indicative tones, confirm against samples".
-* Colours, names and codes come only from the manufacturer's data. If the options aren't known, show the quoted
-  finish and add "[Colour options ... to confirm]" to the page's to-confirm list; never guess a range.
+  Many colours (more than about five): use a double-width card (`wide: true`).
+* Colours, names and codes come only from the manufacturer's data. If the product comes in one colour only, there
+  is no card: say so in the product picture's caption ("White, the only colour Bosch lists"). If the options
+  aren't known, add "[Colour options ... to confirm]" to the page's to-confirm list; never guess a range.

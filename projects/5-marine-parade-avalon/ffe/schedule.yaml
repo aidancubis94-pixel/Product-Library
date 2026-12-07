@@ -39,7 +39,8 @@ selections:
     tag: As quoted
     caption: Snow White, 1-gang Contemporary faceplate
   - image: pictures/colours/chart_keypads.png
-    tag: Colours available
+    wide: true
+    tag: Other colours
     caption: Indicative tones, confirm against samples
   scenes:
   - image: ../scenes/01-keypad.jpg
@@ -77,8 +78,8 @@ selections:
     tag: As quoted
     caption: White
   - image: pictures/colours/chart_touchscreens.png
-    tag: Colours available
-    caption: "Manufacturer's own images. Magnetic trims in most Lux colours also made"
+    tag: Other colours
+    caption: "Control4's image. Magnetic trims in most Lux colours also made"
   scenes:
   - image: ../scenes/02-touchscreen.jpg
     caption: 'Kitchen: T5 8 inch touchscreen in white beside the pantry, 1400 above the floor. Drawn to scale from
@@ -113,8 +114,8 @@ selections:
     tag: SP-01 and SP-02, as quoted
     caption: DALI Phantom E round, grille above the speaker
   - image: pictures/colours/chart_speakers.png
-    tag: Colours available
-    caption: "Manufacturer's own images; grilles are white only"
+    tag: Other colours
+    caption: "Square grille, the alternative; DALI's image. Grilles are white only"
   scenes:
   - image: ../scenes/03-speakers.jpg
     caption: 'Living room: four Phantom E-80 round grilles for the 4.0 surround, in a lined ceiling. Size approximate.'
@@ -149,8 +150,8 @@ selections:
     tag: As quoted
     caption: White
   - image: pictures/colours/chart_outdoor.png
-    tag: Colours available
-    caption: "Manufacturer's own images"
+    tag: Other colours
+    caption: "Manufacturer's image"
   scenes:
   - image: ../scenes/04-outdoor.jpg
     caption: 'Terrace: a pair of Triad OD26 in white on the sandstone wall under the soffit. Size approximate.'
@@ -184,8 +185,8 @@ selections:
     tag: As quoted
     caption: White
   - image: pictures/colours/chart_camera.png
-    tag: Colours available
-    caption: "Manufacturer's own images"
+    tag: Other colours
+    caption: "Manufacturer's image"
   scenes:
   - image: ../scenes/05-camera.jpg
     caption: 'Eave soffit: Luma 820 turret in white, close to the wall. Size approximate.'
@@ -221,7 +222,7 @@ selections:
     tag: As quoted
     caption: Black, flush mount
   - image: pictures/colours/chart_intercom.png
-    tag: Colours available
+    tag: Other colours
     caption: "Frame finishes; indicative tones, confirm against samples"
   scenes:
   - image: ../scenes/06-intercom.jpg
@@ -267,16 +268,13 @@ selections:
   pictures:
   - image: pictures/inner-range-sifer-994725.png
     tag: AC-01, as quoted
-    caption: SIFER keypad reader, black
+    caption: SIFER keypad reader, black (one version made)
   - image: null
     tag: AC-02, as quoted
     caption: Inception 7 inch touchscreen, white
   - image: null
     tag: AC-03, as quoted
     caption: X2 dome exit button, stainless
-  - image: pictures/colours/chart_access.png
-    tag: Colours available
-    caption: "SIFER image is Inner Range's; others drawn"
   scenes:
   - image: ../scenes/07a-reader.jpg
     caption: 'Entry door: SIFER reader in black on the latch side, 1150 above the threshold. Drawn to scale from
@@ -312,10 +310,7 @@ selections:
   pictures:
   - image: pictures/bosch-blue-line-gen2.png
     tag: As quoted
-    caption: White
-  - image: pictures/colours/chart_sensor.png
-    tag: Colours available
-    caption: "Bosch datasheet: white only"
+    caption: White, the only colour Bosch lists
   scenes:
   - image: ../scenes/08-sensor.jpg
     caption: 'Master bedroom: Bosch Blue Line in white, high on the wall beside the door. Drawn to scale from the
@@ -350,10 +345,7 @@ selections:
   pictures:
   - image: null
     tag: As quoted
-    caption: White
-  - image: pictures/colours/chart_access-point.png
-    tag: Colours available
-    caption: "Drawn sample"
+    caption: White; Ubiquiti lists no other colours
   scenes:
   - image: ../scenes/09-access-point.jpg
     caption: 'Upper floor hallway: UniFi U6 Pro in white, ceiling mounted. Size approximate.'

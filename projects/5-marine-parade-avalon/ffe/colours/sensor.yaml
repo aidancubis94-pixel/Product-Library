@@ -1,4 +1,0 @@
-# Bosch Blue Line Gen2 datasheet: "Color: white" (one colour)
-rows:
-  - items:
-      - {name: White, code: Only colour listed, image: ../pictures/bosch-blue-line-gen2.png, selected: true}

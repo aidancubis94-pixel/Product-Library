@@ -1,12 +1,11 @@
 # Control4 C4-KCB-C datasheet (spec-sheets/lighting/): keypad colours; metal finishes are faceplate only
+wide: true      # double-width card: 9 colours across
 rows:
   - items:
       - {name: White, code: Gloss · WH, rgb: [247, 247, 245], shape: faceplate}
-      - {name: Snow White, code: Satin · SW, rgb: [238, 238, 233], shape: faceplate, selected: true}
       - {name: Ivory, code: Gloss · IV, rgb: [238, 231, 212], shape: faceplate}
       - {name: Light Almond, code: Gloss · LA, rgb: [231, 222, 203], shape: faceplate}
       - {name: Biscuit, code: Satin · BI, rgb: [224, 213, 192], shape: faceplate}
-  - items:
       - {name: Aluminum, code: Satin · AU, rgb: [189, 191, 193], shape: faceplate}
       - {name: Gray, code: Gloss · GR, rgb: [160, 162, 162], shape: faceplate}
       - {name: Brown, code: Gloss · BR, rgb: [92, 71, 57], shape: faceplate}
@@ -18,3 +17,4 @@ rows:
       - {name: Matte Stainless, code: Metal · MS, rgb: [172, 172, 168], shape: faceplate}
       - {name: Satin Nickel, code: Metal · SN, rgb: [180, 175, 164], shape: faceplate}
       - {name: Venetian Bronze, code: Metal · VB, rgb: [84, 66, 52], shape: faceplate}
+

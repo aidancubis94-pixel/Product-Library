@@ -1,5 +1,5 @@
 # Triad OD25/OD26 datasheet: black or white finish; images from the datasheet
 rows:
   - items:
-      - {name: White, code: OD26 pair · 30260-1, image: ../pictures/colours/triad-od26_white.png, selected: true}
       - {name: Black, code: OD26 pair · 30261-1, image: ../pictures/colours/triad-od26_black.png}
+

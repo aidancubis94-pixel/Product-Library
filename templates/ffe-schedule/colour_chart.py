@@ -8,6 +8,8 @@ manufacturer image of that colour (`image:`, preferred whenever the manufacturer
 indicative only, so say so in the card caption.
 
 chart.yaml:
+    wide: true                                       # optional: for a double-width card (`wide: true` on the
+                                                     # picture in the schedule too), for many colours
     rows:
       - heading: Metal faceplates · plate only     # optional
         items:
@@ -97,17 +99,20 @@ def main(spec_path, out):
     base = os.path.dirname(os.path.abspath(spec_path))
     rows = spec["rows"]
     S = 4
-    W, H = 930 * S, 703 * S                        # card proportion 232.4 x 175.8 (output 1860 x 1406)
+    # card proportion 232.4 x 175.8 (output 1860 x 1406); `wide: true` fills a double-width card (478.8 x 175.8)
+    W, H = (1915 if spec.get("wide") else 930) * S, 703 * S
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
-    big = len(rows) <= 2 and max(len(r["items"]) for r in rows) <= 3
-    f_name = ImageFont.truetype(os.path.join(FONTS, "Montserrat-Medium.ttf"), (27 if big else 22) * S)
-    f_code = ImageFont.truetype(os.path.join(FONTS, "Montserrat-Regular.ttf"), (23 if big else 19) * S)
+    most = max(len(r["items"]) for r in rows)
+    big = len(rows) <= 2 and most <= 3
+    pt = 38 if most <= 2 and len(rows) == 1 else (30 if big else 24)   # few items: larger, legible labels
+    f_name = ImageFont.truetype(os.path.join(FONTS, "Montserrat-Medium.ttf"), pt * S)
+    f_code = ImageFont.truetype(os.path.join(FONTS, "Montserrat-Regular.ttf"), round(pt * 0.84) * S)
     f_head = ImageFont.truetype(os.path.join(FONTS, "Montserrat-SemiBold.ttf"), 18 * S)
 
     cols = max(len(r["items"]) for r in rows)
     nrows = len(rows)
-    label_h = 64 * S if not big else 76 * S
+    label_h = round(pt * 2.9) * S
     head_h = [34 * S if r.get("heading") else 0 for r in rows]
     margin_y = 34 * S
     pitch_x = (W - 60 * S) / cols
@@ -165,7 +170,7 @@ def main(spec_path, out):
             ly = y + rh + 14 * S
             d.text((cx, ly), it["name"], font=f_name, fill=(40, 40, 40), anchor="mt")
             if it.get("code"):
-                d.text((cx, ly + (34 if big else 28) * S), it["code"], font=f_code, fill=(120, 120, 120), anchor="mt")
+                d.text((cx, ly + round(pt * 1.3) * S), it["code"], font=f_code, fill=(120, 120, 120), anchor="mt")
         y += rh + label_h + 22 * S
     im.resize((W // 2, H // 2), Image.LANCZOS).save(out)
 
