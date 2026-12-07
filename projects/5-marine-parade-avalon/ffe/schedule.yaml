@@ -286,7 +286,7 @@ selections:
   card_bg: white
 - title: Sensors
   category: sensors
-  looking_at: Security motion sensors, set high on the wall or across a room corner.
+  looking_at: Security motion sensors, tucked into a room corner just below the ceiling.
   items:
   - code: SN-01
     item: Security motion sensor, wall
@@ -306,15 +306,15 @@ selections:
     - Garage, Wellness, Entry, Kitchen, Dining, Lounge, Bedroom 1, Master Bedroom, Robe, Bedroom 2, Bedroom 3.
   alternatives: []
   to_confirm:
-  - Corner or wall for the sensor in each room.
+  - Which corner in each room. Sensors always go tucked into a corner, about 100 mm below the ceiling.
   pictures:
   - image: pictures/bosch-blue-line-gen2.png
     tag: As quoted
     caption: White, the only colour Bosch lists
   scenes:
   - image: ../scenes/08-sensor.jpg
-    caption: 'Master bedroom: Bosch Blue Line in white, high on the wall beside the door, shown with Bosch''s own image. Drawn to scale from the
-      2.4 m door.'
+    caption: 'Master bedroom: Bosch Blue Line in white, tucked into the corner 100 mm below the ceiling, shown with
+      Bosch''s own image. True size (105 mm tall), scaled from the 2.52 m ceiling.'
   card_bg: white
 - title: Wi-Fi access points
   category: access-points

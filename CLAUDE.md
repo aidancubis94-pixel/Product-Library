@@ -22,3 +22,11 @@
 * Colours, names and codes come only from the manufacturer's data. If the product comes in one colour only, there
   is no card: say so in the product picture's caption ("White, the only colour Bosch lists"). If the options
   aren't known, add "[Colour options ... to confirm]" to the page's to-confirm list; never guess a range.
+
+## Placement in room scenes
+
+* **Motion sensors (PIRs) always go tucked into a room corner**, about 100 mm below the ceiling, never on a flat
+  wall. Use a plate that looks into a corner, and crop close enough that the sensor reads at its true size.
+* Where the manufacturer's image shows the product better than our model (a front-on view on a wall), place
+  that image in the scene with `projects/5-marine-parade-avalon/scripts/composite_image.py` instead of the render.
+

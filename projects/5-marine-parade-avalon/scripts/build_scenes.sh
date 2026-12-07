@@ -13,5 +13,5 @@ python3 composite.py 05-camera       --plate m5.jpg  --crop 1600,800,1100  --asp
 python3 composite_image.py 06-intercom --plate m6.jpg --image ../ffe/pictures/control4-ds3-2kpfm-bl_cutout.png --size 0.130,0.257 --ppm 455 --at 1324,740 --crop 1200,800,1300 --aspect $F   # Control4 image, not the model
 python3 composite_image.py 07a-reader --plate m7.jpg --image ../ffe/pictures/inner-range-sifer-994725_cutout.png --size 0.064,0.106 --ppm 461 --at 1395.2,725.9 --crop 1250,760,1100 --aspect $S   # Inner Range image
 python3 composite.py 07b-alarm       --plate m1.jpg  --crop 960,760,1000   --aspect $S
-python3 composite_image.py 08-sensor --plate m9.jpg --image ../ffe/pictures/bosch-blue-line-gen2_cutout.png --size 0.061,0.105 --ppm 475 --at 1900,264.25 --crop 1950,520,1300 --aspect $F --gain 0.82 --tint 1,0.96,0.88   # Bosch image
+python3 composite_image.py 08-sensor --plate m11.jpg --image ../ffe/pictures/bosch-blue-line-gen2_cutout.png --size 0.061,0.105 --ppm 417 --at 1381,325 --crop 1380,430,900 --aspect $F --gain 0.82 --tint 1,0.96,0.88   # Bosch image, tucked into the corner (m11: corner of the master bedroom; ppm from the 2.52 m corner height)
 python3 composite.py 09-access-point --plate m10.jpg --crop 1400,520,1700  --aspect $F
