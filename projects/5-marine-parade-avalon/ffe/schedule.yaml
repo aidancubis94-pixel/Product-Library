@@ -35,9 +35,10 @@ selections:
   to_confirm:
   - Button layout and engraving for each keypad.
   pictures:
-  - image: pictures/control4-contemporary-keypad_C4-KCB-C.png
+  - image: pictures/control4-contemporary-keypad_SW_hero.png
+    bg: render
     tag: As quoted
-    caption: Snow White keypad, shown without its faceplate
+    caption: Snow White, 1-gang Contemporary faceplate
   scenes:
   - image: ../scenes/01-keypad.jpg
     caption: 'Entry: Contemporary keypad in Snow White beside the front door, 1000 above the floor. Drawn to scale
