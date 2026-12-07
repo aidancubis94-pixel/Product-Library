@@ -77,9 +77,9 @@ selections:
   - image: pictures/control4-t5-8in-in-wall.png
     tag: As quoted
     caption: White
-  - image: pictures/colours/chart_touchscreens.png
+  - image: pictures/colours/control4-t5-8in_MB.png
     tag: Other colours
-    caption: "Control4's image. Magnetic trims in most Lux colours also made"
+    caption: "Midnight Black (matte), C4-T5IW8-MB. Magnetic trims in most Lux colours also made"
   scenes:
   - image: ../scenes/02-touchscreen.jpg
     caption: 'Kitchen: T5 8 inch touchscreen in white beside the pantry, 1400 above the floor. Drawn to scale from
@@ -113,9 +113,9 @@ selections:
   - image: pictures/dali-phantom-e-round.png
     tag: SP-01 and SP-02, as quoted
     caption: DALI Phantom E round, grille above the speaker
-  - image: pictures/colours/chart_speakers.png
+  - image: pictures/colours/dali-phantom-e_square-grille.png
     tag: Other colours
-    caption: "Square grille, the alternative; DALI's image. Grilles are white only"
+    caption: "Square grille, white (accessory). Grilles are white only"
   scenes:
   - image: ../scenes/03-speakers.jpg
     caption: 'Living room: four Phantom E-80 round grilles for the 4.0 surround, in a lined ceiling. Size approximate.'
@@ -149,9 +149,9 @@ selections:
   - image: pictures/triad-od26-white.png
     tag: As quoted
     caption: White
-  - image: pictures/colours/chart_outdoor.png
+  - image: pictures/colours/triad-od26_black.png
     tag: Other colours
-    caption: "Manufacturer's image"
+    caption: "Black, OD26 pair 30261-1"
   scenes:
   - image: ../scenes/04-outdoor.jpg
     caption: 'Terrace: a pair of Triad OD26 in white on the sandstone wall under the soffit. Size approximate.'
@@ -184,9 +184,9 @@ selections:
   - image: pictures/luma-820-turret-white.png
     tag: As quoted
     caption: White
-  - image: pictures/colours/chart_camera.png
+  - image: pictures/colours/luma-820-turret_black.png
     tag: Other colours
-    caption: "Manufacturer's image"
+    caption: "Black, LUM-820-IP-TFB"
   scenes:
   - image: ../scenes/05-camera.jpg
     caption: 'Eave soffit: Luma 820 turret in white, close to the wall. Size approximate.'
@@ -227,7 +227,7 @@ selections:
   scenes:
   - image: ../scenes/06-intercom.jpg
     caption: 'Front gate: DS3 two-module door station in black, flush in the sandstone pier, centre 1450 above the
-      path. Drawn to scale from the 2.1 m gate.'
+      path, shown with Control4''s own image of it. Drawn to scale from the 2.1 m gate.'
   card_bg: white
 - title: Access readers and alarm keypads
   category: access
@@ -340,6 +340,7 @@ selections:
   alternatives: []
   to_confirm:
   - Ceiling positions against the reflected ceiling plans.
+  - '[Recessed ceiling mount: Ubiquiti lists none for the U6 Pro. Its recessed mount nanoHD-RCM-3 suits the U6+ and U6 Lite only]'
   - Surface or flush mounting.
   - Whether the access points are to be hidden in joinery, behind access panels or behind air-conditioning grilles.
   pictures:
