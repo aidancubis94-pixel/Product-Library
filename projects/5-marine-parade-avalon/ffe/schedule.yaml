@@ -38,6 +38,9 @@ selections:
   - image: pictures/control4-contemporary-keypad_SW.png
     tag: As quoted
     caption: Snow White, 1-gang Contemporary faceplate
+  - image: pictures/control4-contemporary-keypad_colours.png
+    tag: Colours available
+    caption: Indicative tones, confirm against samples
   scenes:
   - image: ../scenes/01-keypad.jpg
     caption: 'Entry: Contemporary keypad in Snow White beside the front door, 1000 above the floor. Drawn to scale
