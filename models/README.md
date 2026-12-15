@@ -28,6 +28,9 @@ For a quick single view set `PRODUCT_RENDER_VIEWS=front` (or `three-quarter`) an
   −Y with the wall normal mounts it correctly. Mounting height is then the origin's Z.
 - **Ceiling products:** the ceiling surface is Z = 0 and the product faces −Z (down). The origin is
   the centre of the flange on the ceiling surface.
+- **Wi-Fi access points (WAPs):** indoor WAPs are always ceiling mounted, never on a wall, including
+  inside a cupboard or joinery, where the AP goes on the underside of the top, facing down. The one
+  exception is outdoor WAPs, which are always wall mounted, never on a ceiling or soffit.
 - **Concealed parts:** in-wall / above-ceiling parts (mechanisms, yokes, DACM modules, spring
   clips) are in a separate collection named `<product> - concealed`. They are inside the wall in a
   real scene, so they can stay on; switch the collection off if a scene has no wall geometry.
